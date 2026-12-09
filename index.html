@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#7d7e80" />
   <title>Nicholas Biuso — Founder, Operator &amp; Systems Builder</title>
-  <meta name="description" content="Nicholas Biuso is the founder of YesSmile.AI and GuaranTeeth. He builds software, CRMs and AI systems for dental, real estate, construction, restaurant, insurance, medical supply, payments and lending teams." />
+  <meta name="description" content="Nicholas Biuso is the founder of YesSmile.AI, GuaranTeeth and Altora. He builds software, CRMs and AI systems for dental, real estate, construction, restaurant, insurance, medical supply, payments and lending teams." />
   <meta property="og:title" content="Nicholas Biuso — Founder, Operator &amp; Systems Builder" />
   <meta property="og:description" content="Founder of YesSmile.AI and GuaranTeeth. Software and systems built around how a team actually works." />
   <meta property="og:type" content="website" />
@@ -143,6 +143,24 @@
     .lg-usa { display: inline-flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 600; letter-spacing: -.02em; } .lg-usa::before { content: ""; width: 19px; height: 19px; border-radius: 50%; background: currentColor; }
     .lg-nasdaq { font-size: 23px; font-weight: 600; letter-spacing: -.03em; }
     .lg-clarion { font-family: var(--serif); font-size: 23px; }
+
+    /* Brands */
+    .brands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .bcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .bcard:hover { border-color: #cfcabd; transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(20, 30, 50, .55); }
+    .browser { margin: 14px 14px 0; border-radius: 12px 12px 8px 8px; overflow: hidden; background: #e9e6df; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
+    .browser .chrome { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; }
+    .browser .chrome i { width: 9px; height: 9px; border-radius: 50%; background: #cfcac0; }
+    .browser .chrome span { flex: 1; margin-left: 8px; height: 19px; line-height: 19px; border-radius: 6px; background: #fff; font-size: 11px; color: var(--muted); text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .browser .shot { aspect-ratio: 16 / 10.4; overflow: hidden; background: #fff; }
+    .browser .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+    .bcard:hover .shot img { transform: scale(1.03); }
+    .bcard .body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 22px 24px 24px; }
+    .bcard .k { font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .bcard h3 { margin-top: 8px; font: 400 clamp(26px, 2.5vw, 32px)/1.1 var(--serif); letter-spacing: -.025em; }
+    .bcard p { margin: 10px 0 22px; color: var(--muted); font-size: 15px; }
+    .bcard .chip { margin-top: auto; gap: 8px; }
+    .bcard:hover .chip { background: var(--accent); color: #fff; }
 
     /* About */
     .about { background: var(--panel); }
@@ -311,6 +329,8 @@
 
     @media (max-width: 1000px) {
       .room .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brands .bcard:last-child { grid-column: 1 / -1; }
       .ind, .media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .media .mcard:last-child { grid-column: 1 / -1; }
       .foot .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -334,7 +354,7 @@
       .record figure::after { background: linear-gradient(180deg, transparent 55%, var(--accent-deep)); }
     }
     @media (max-width: 600px) {
-      .ind, .media { grid-template-columns: 1fr; }
+      .ind, .media, .brands { grid-template-columns: 1fr; }
       .feature { grid-template-columns: 128px 1fr; }
       .feature .body { padding: 16px 18px; gap: 10px; }
       .feature .t { font-size: 15.5px; }
@@ -362,7 +382,7 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#nyse">NYSE</a></li>
-          <li><a href="#work">Work</a></li>
+          <li><a href="#brands">Brands</a></li>
           <li><a href="#industries">Industries</a></li>
           <li><a href="#media">Media</a></li>
         </ul>
@@ -378,7 +398,7 @@
       <canvas class="net" id="net" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="hero-copy">
-          <p class="eyebrow">Founder of YesSmile.AI &amp; GuaranTeeth</p>
+          <p class="eyebrow">Founder of YesSmile.AI, GuaranTeeth &amp; Altora</p>
           <h1 id="hero-title">Founder, Operator and Systems Builder</h1>
           <p class="lede">I build businesses and the software behind them, so teams can sell more, run cleaner and spend their time on the work that matters.</p>
           <div class="actions">
@@ -419,7 +439,7 @@
           <figure><img src="assets/office-nyc.jpg" alt="Nicholas Biuso working from a Manhattan office" width="1050" height="1400" loading="lazy" style="object-position:50% 38%" /></figure>
           <p class="desc">The AI platform that builds treatment presentations, answers patient questions and helps dental practices win case acceptance.</p>
         </a>
-        <a class="wcard rv" style="--d:.08s" href="#media">
+        <a class="wcard rv" style="--d:.08s" href="https://www.guaranteeth.net/" target="_blank" rel="noopener">
           <header><span class="num">02</span><h3>GuaranTeeth</h3><svg class="arrow i" viewBox="0 0 26 26"><path d="M4 13h18M15 6l7 7-7 7"/></svg></header>
           <p class="kind">Oral care</p>
           <figure><img src="assets/stage-hyatt-regency.jpg" alt="Nicholas Biuso on stage at the Hyatt Regency presenting GuaranTeeth" width="1050" height="1400" loading="lazy" style="object-position:50% 58%" /></figure>
@@ -483,6 +503,45 @@
       </div>
     </section>
 
+    <!-- BRANDS -->
+    <section class="sec" id="brands" aria-labelledby="brands-title">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 id="brands-title">The brands I've built</h2>
+          <p>Software, a consumer brand and a studio. Each one live, each one running on the systems I sell.</p>
+        </div>
+        <div class="brands">
+          <a class="bcard rv" style="--d:0.00s" href="https://www.yessmile.ai/" target="_blank" rel="noopener">
+            <div class="browser" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>yessmile.ai</span></div><div class="shot"><img src="assets/site-yessmile.jpg" alt="" width="1200" height="750" loading="lazy" /></div></div>
+            <div class="body">
+              <p class="k">Software · Dental AI</p>
+              <h3>YesSmile.AI</h3>
+              <p>The AI platform that builds treatment presentations, answers patient questions and helps dental practices win case acceptance, with the CRM behind it.</p>
+              <span class="chip">Visit yessmile.ai <svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
+            </div>
+          </a>
+          <a class="bcard rv" style="--d:0.08s" href="https://www.guaranteeth.net/" target="_blank" rel="noopener">
+            <div class="browser" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>guaranteeth.net</span></div><div class="shot"><img src="assets/site-guaranteeth.jpg" alt="" width="1200" height="750" loading="lazy" /></div></div>
+            <div class="body">
+              <p class="k">Consumer brand · Oral care</p>
+              <h3>GuaranTeeth</h3>
+              <p>Premium oral care at everyday prices: toothbrushes, whitening and essentials for the whole family, plus custom-branded products for dental practices.</p>
+              <span class="chip">Visit guaranteeth.net <svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
+            </div>
+          </a>
+          <a class="bcard rv" style="--d:0.16s" href="https://www.altora.studio/" target="_blank" rel="noopener">
+            <div class="browser" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>altora.studio</span></div><div class="shot"><img src="assets/site-altora.jpg" alt="" width="1200" height="750" loading="lazy" /></div></div>
+            <div class="body">
+              <p class="k">Studio · Bespoke software</p>
+              <h3>Altora</h3>
+              <p>A studio that builds bespoke software platforms, websites and applications made to fit exactly how a business runs.</p>
+              <span class="chip">Visit altora.studio <svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ABOUT -->
     <section class="about sec" id="about" aria-labelledby="about-title">
       <div class="wrap">
@@ -497,6 +556,7 @@
           <dl>
             <div><dt>Software</dt><dd>YesSmile.AI</dd></div>
             <div><dt>Oral care</dt><dd>GuaranTeeth</dd></div>
+            <div><dt>Studio</dt><dd>Altora</dd></div>
             <div><dt>From</dt><dd>Rochester, NY</dd></div>
           </dl>
         </div>
@@ -734,7 +794,7 @@
         <div class="faq rv">
           <details>
             <summary>What does Nicholas build?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
-            <p>Two companies, YesSmile.AI in software and GuaranTeeth in oral care, plus custom CRMs, sales tools and automation for teams that have outgrown off-the-shelf software.</p>
+            <p>Three companies, YesSmile.AI in software, GuaranTeeth in oral care and the Altora studio, plus custom CRMs, sales tools and automation for teams that have outgrown off-the-shelf software.</p>
           </details>
           <details>
             <summary>Which industries does he work with?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
@@ -764,7 +824,7 @@
         <div class="mark" aria-hidden="true">N<span>/</span>B</div>
         <h2>Ready to make it work?</h2>
         <p>Whether you're building, scaling, or fixing what's slowing the team down, let's talk.</p>
-        <a class="btn" href="mailto:nick@guaranteeth.net">Start a Conversation <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+        <a class="btn" href="mailto:nick@altora.studio">Start a Conversation <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
       </div>
       <div class="foot rv">
         <div class="grid">
@@ -784,16 +844,17 @@
             <h3>Companies</h3>
             <ul>
               <li><a href="https://www.yessmile.ai/" target="_blank" rel="noopener">YesSmile.AI</a></li>
-              <li><a href="#media">GuaranTeeth</a></li>
+              <li><a href="https://www.guaranteeth.net/" target="_blank" rel="noopener">GuaranTeeth</a></li>
+              <li><a href="https://www.altora.studio/" target="_blank" rel="noopener">Altora</a></li>
             </ul>
             <h3 style="margin-top:28px">Connect</h3>
             <ul>
-              <li><a href="mailto:nick@guaranteeth.net">Email me</a></li>
+              <li><a href="mailto:nick@altora.studio">Email me</a></li>
               <li><a href="https://www.linkedin.com/in/nicholas-biuso-0b20701b3/" target="_blank" rel="noopener">LinkedIn</a></li>
             </ul>
           </nav>
           <div class="say">
-            <a class="mail" href="mailto:nick@guaranteeth.net"><span>nick@guaranteeth.net</span><i><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+            <a class="mail" href="mailto:nick@altora.studio"><span>nick@altora.studio</span><i><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
             <p>Tell me what your team does and where the work is getting stuck. I read every note.</p>
           </div>
         </div>
