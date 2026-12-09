@@ -1,160 +1,724 @@
 <!doctype html>
-<html lang="en" class="scheme-dark scroll-smooth scroll-pt-[32px] motion-reduce:scroll-auto">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#080808" />
-  <title>Nicholas Biuso — Founder &amp; Systems Builder</title>
-  <meta name="description" content="Nicholas Biuso is a founder, operator, and systems builder. Selected work in software, oral care, custom CRM, and business operations." />
-  <meta property="og:title" content="Nicholas Biuso — Founder &amp; Systems Builder" />
-  <meta property="og:description" content="Building businesses and the systems behind them. Selected work by Nicholas Biuso." />
+  <meta name="theme-color" content="#7d7e80" />
+  <title>Nicholas Biuso — Founder, Operator &amp; Systems Builder</title>
+  <meta name="description" content="Nicholas Biuso is the founder of YesSmile.AI and GuaranTeeth. He builds software, CRMs and AI systems for dental, real estate, medical supply, payments and lending teams." />
+  <meta property="og:title" content="Nicholas Biuso — Founder, Operator &amp; Systems Builder" />
+  <meta property="og:description" content="Founder of YesSmile.AI and GuaranTeeth. Software and systems built around how a team actually works." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/nick-headshot.jpg" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-    @theme {
-      --color-desk: #080808;
-      --color-paper: #0d0d0d;
-      --color-ink: #f2f2f2;
-      --color-muted: #a3a3a3;
-      --color-rule: #303030;
+  <meta property="og:url" content="https://nickbiuso.com/" />
+  <meta property="og:image" content="https://nickbiuso.com/assets/nick-headshot.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --panel: #efece5;
+      --card: #ffffff;
+      --ink: #202226;
+      --muted: #666a70;
+      --faint: #b9b7b1;
+      --line: #e3dfd6;
+      --accent: #1f3f77;
+      --accent-deep: #172f5a;
+      --hero: #7e7f80;
+      --serif: "Spectral", Georgia, "Times New Roman", serif;
+      --sans: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --wrap: 1250px;
+      --pad: clamp(20px, 5vw, 48px);
+      --r: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .hero :focus-visible, .record :focus-visible { outline-color: #fff; }
+    ::selection { background: var(--accent); color: #fff; }
+    .wrap { width: min(100% - 2 * var(--pad), var(--wrap)); margin-inline: auto; }
+    .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; }
+    .skip { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; }
+    .skip:focus { top: 16px; }
 
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    /* Eyebrow with tapered rules */
+    .eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, currentColor); opacity: .7; }
+    .eyebrow::after { transform: scaleX(-1); }
 
-      --breakpoint-phone: 481px;
-      --breakpoint-sheet: 701px;
-      --breakpoint-wide: 901px;
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 14px; height: 48px; padding: 0 6px 0 24px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 500; transition: background .25s, transform .25s; white-space: nowrap; }
+    .btn .dot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--ink); transition: transform .3s; }
+    .btn:hover { background: var(--accent-deep); }
+    .btn:hover .dot { transform: rotate(45deg); }
+    .btn.light { background: #fff; color: var(--ink); }
+    .btn.light .dot { background: var(--ink); color: #fff; }
+    .btn.light:hover { background: #f1efe9; }
+    .btn.plain { padding: 0 24px; }
+    .chip { display: inline-flex; align-items: center; height: 34px; padding: 0 18px; border-radius: 999px; background: var(--panel); font-size: 13.5px; font-weight: 500; transition: background .2s, color .2s; }
+    a:hover > .chip, a.chip:hover, button.chip:hover { background: var(--accent); color: #fff; }
+    svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-      --animate-badge-turn: badge-turn 24s linear infinite;
-      @keyframes badge-turn {
-        to { transform: rotate(360deg); }
-      }
+    /* Nav */
+    .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; color: #fff; transition: background .3s, color .3s, box-shadow .3s; }
+    .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; }
+    .nav ul { display: flex; gap: 26px; font-size: 15px; }
+    .nav ul a { opacity: .92; transition: opacity .2s; }
+    .nav ul a:hover { opacity: .6; }
+    .mark { font-family: var(--serif); font-size: 25px; letter-spacing: -.03em; line-height: 1; }
+    .mark span { opacity: .55; }
+    .nav .cta { justify-self: end; display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 14.5px; font-weight: 500; transition: background .25s; }
+    .nav .cta:hover { background: var(--accent-deep); }
+    .nav.solid { background: rgba(248, 246, 241, .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; background: radial-gradient(60% 80% at 72% 45%, #858686, #7b7c7d 70%); color: #fff; }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); min-height: min(920px, 100svh); }
+    .hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 150px 0 60px; position: relative; z-index: 2; }
+    .hero .eyebrow { color: #fff; align-self: flex-start; }
+    .hero h1 { margin-top: 18px; font: 400 clamp(50px, 7.4vw, 100px)/1.02 var(--serif); letter-spacing: -.035em; }
+    .hero .lede { margin-top: 26px; max-width: 480px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; color: rgba(255,255,255,.92); }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .hero-photo { position: relative; align-self: end; height: 100%; min-height: 520px; }
+    .hero-photo img { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: min(100%, 860px); width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%, #000 80%, transparent), linear-gradient(180deg, transparent 0, #000 14%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 26%, #000 80%, transparent), linear-gradient(180deg, transparent 0, #000 14%); mask-composite: intersect; }
+    .feature { display: grid; grid-template-columns: 200px 1fr; margin-top: 70px; width: min(100%, 500px); background: var(--bg); color: var(--ink); border-radius: 14px; overflow: hidden; text-align: left; transition: transform .3s; }
+    .feature:hover { transform: translateY(-3px); }
+    .feature .thumb { position: relative; background: #111; }
+    .feature .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 32% 0; }
+    .feature .body { padding: 22px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .feature .tag { font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .feature .t { font-size: 17px; line-height: 1.3; font-weight: 500; }
+    .play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.94); color: var(--accent); transition: transform .3s; }
+    .play svg { width: 18px; height: 18px; fill: currentColor; margin-left: 3px; }
+    .feature .play { width: 42px; height: 42px; }
+
+    /* Section scaffolding */
+    section { position: relative; }
+    .sec { padding: clamp(72px, 9vw, 120px) 0; }
+    .head { text-align: center; max-width: 720px; margin: 0 auto clamp(36px, 5vw, 56px); }
+    .head::before { content: ""; display: block; width: 1px; height: clamp(70px, 10vw, 150px); margin: 0 auto 28px; background: linear-gradient(180deg, transparent, var(--accent)); opacity: .55; }
+    .head h2 { font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
+    .head p { margin: 16px auto 0; max-width: 480px; color: var(--muted); font-size: 16.5px; text-wrap: balance; }
+
+    /* Statement */
+    .statement { padding: clamp(80px, 10vw, 130px) 0 clamp(40px, 5vw, 60px); text-align: center; }
+    .statement h2 { margin: 22px auto 0; max-width: 800px; font: 300 clamp(30px, 3.8vw, 46px)/1.14 var(--serif); letter-spacing: -.02em; color: var(--faint); text-wrap: balance; }
+    .statement h2 span { color: var(--ink); transition: color .6s; }
+    .statement .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 36px; margin-top: 36px; }
+    .seen { display: flex; align-items: center; gap: 14px; text-align: left; font-size: 14px; color: var(--muted); line-height: 1.3; }
+    .seen b { display: block; font-weight: 500; color: var(--ink); }
+    .seen .nyse { border: 2px solid currentColor; border-radius: 4px; padding: 2px 8px; font-weight: 600; letter-spacing: .08em; color: var(--ink); font-size: 15px; }
+
+    /* Work cards */
+    .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-bottom: clamp(40px, 6vw, 80px); }
+    .wcard { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .wcard:hover { border-color: #cfcabd; transform: translateY(-3px); box-shadow: 0 18px 40px -28px rgba(20, 30, 50, .5); }
+    .wcard header { display: flex; align-items: center; gap: 18px; }
+    .num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; font-weight: 500; }
+    .wcard h3 { font: 400 clamp(24px, 2.6vw, 33px)/1.1 var(--serif); letter-spacing: -.025em; }
+    .wcard header .arrow { margin-left: auto; width: 26px; height: 26px; transition: transform .3s; }
+    .wcard:hover .arrow { transform: translateX(5px); }
+    .wcard .kind { margin: 4px 0 0 58px; font-size: 13px; color: var(--muted); }
+    .wcard figure { margin-top: 20px; aspect-ratio: 16 / 7.2; border-radius: 12px; overflow: hidden; background: var(--panel); }
+    .wcard img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .wcard:hover img { transform: scale(1.04); }
+    .wcard p.desc { margin-top: 18px; color: var(--muted); font-size: 15.5px; max-width: 520px; }
+
+    /* Featured on */
+    .featured { padding: 10px 0 clamp(70px, 8vw, 110px); }
+    .featured p.k { text-align: center; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px clamp(28px, 5vw, 64px); margin-top: 28px; }
+    .logos a { color: #8b8d92; transition: color .25s; line-height: 1; }
+    .logos a:hover { color: var(--ink); }
+    .lg-bloom b { font-size: 25px; font-weight: 600; letter-spacing: -.04em; } .lg-bloom i { font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; margin-left: 4px; }
+    .lg-nyse { border: 2px solid currentColor; border-radius: 4px; padding: 3px 9px; font-size: 18px; font-weight: 600; letter-spacing: .1em; }
+    .lg-ntts { font-size: 15px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+    .lg-usa { display: inline-flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 600; letter-spacing: -.02em; } .lg-usa::before { content: ""; width: 19px; height: 19px; border-radius: 50%; background: currentColor; }
+    .lg-nasdaq { font-size: 23px; font-weight: 600; letter-spacing: -.03em; }
+    .lg-clarion { font-family: var(--serif); font-size: 23px; }
+
+    /* About */
+    .about { background: var(--panel); }
+    .about .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+    .about figure { border-radius: 20px; overflow: hidden; aspect-ratio: 1 / 1.05; background: #7e7f80; }
+    .about figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+    .about h2 { margin-top: 16px; font: 400 clamp(42px, 5vw, 62px)/1.05 var(--serif); letter-spacing: -.03em; }
+    .about .txt p.sub { color: var(--ink); margin-top: 12px; font: 400 clamp(22px, 2.3vw, 28px)/1.2 var(--serif); letter-spacing: -.015em; max-width: 480px; }
+    .about .txt p { margin-top: 20px; color: #4d5157; max-width: 540px; font-size: 16.5px; }
+    .about .txt p.sign { color: var(--ink); margin-top: 30px; font: italic 400 30px/1 var(--serif); letter-spacing: -.02em; }
+    .about dl { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 30px; padding-top: 26px; border-top: 1px solid #dcd8ce; max-width: 540px; }
+    .about dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .about dd { margin-top: 4px; font: 400 21px/1.2 var(--serif); }
+
+    /* Industries */
+    .ind { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .icard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 26px 24px; min-height: 250px; transition: border-color .3s, transform .3s; }
+    .icard:hover { border-color: #cfcabd; transform: translateY(-3px); }
+    .icard .ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--panel); color: var(--accent); }
+    .icard .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .icard .k { margin-top: 22px; font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .icard h3 { margin-top: 6px; font: 400 27px/1.15 var(--serif); letter-spacing: -.02em; }
+    .icard p { margin-top: 10px; color: var(--muted); font-size: 15px; }
+    .icard .tagline { margin-top: auto; padding-top: 20px; font-size: 13.5px; color: var(--ink); font-weight: 500; }
+    .icard.own { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .icard.own .ic { background: rgba(255,255,255,.14); color: #fff; }
+    .icard.own .k, .icard.own p, .icard.own .tagline { color: rgba(255,255,255,.82); }
+    .icard.own:hover { border-color: var(--accent-deep); background: var(--accent-deep); }
+
+    /* Process */
+    .process .wrap { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 44px); align-items: start; }
+    .stick { position: sticky; top: 100px; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; background: var(--panel); }
+    .stick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s; }
+    .stick img.on { opacity: 1; }
+    .step { min-height: min(72vh, 620px); display: flex; flex-direction: column; justify-content: center; padding: 50px 0; border-bottom: 1px solid var(--line); }
+    .step:last-child { border-bottom: 0; }
+    .step .k { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .step h3 { margin-top: 12px; font: 400 clamp(30px, 3.2vw, 40px)/1.1 var(--serif); letter-spacing: -.025em; }
+    .step p { margin-top: 14px; color: var(--muted); max-width: 560px; }
+    .note { margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .note b { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .note span { display: block; margin-top: 6px; color: #4d5157; max-width: 400px; }
+
+    /* Media */
+    .media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .mcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+    .mcard .frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; background: #14161a; overflow: hidden; }
+    .mcard .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .mcard .frame:hover img { transform: scale(1.04); }
+    .mcard .frame:hover .play { transform: scale(1.08); }
+    .mcard .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .mcard .body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 22px 24px 24px; }
+    .mcard .k { font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .mcard h3 { margin-top: 8px; font: 400 25px/1.15 var(--serif); letter-spacing: -.02em; }
+    .mcard p { margin: 10px 0 20px; color: var(--muted); font-size: 15px; }
+    .mcard .chip { margin-top: auto; }
+    .mcard .frame.paper { display: grid; place-items: center; background: var(--panel); color: var(--ink); padding: 24px; text-align: center; }
+    .paper .stack { display: grid; gap: 14px; justify-items: center; color: #6f7278; }
+
+    /* Record panel */
+    .record .panel { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); background: var(--accent-deep); color: #fff; border-radius: 24px; overflow: hidden; }
+    .record figure { position: relative; min-height: 480px; }
+    .record figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+    .record figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, var(--accent-deep)); }
+    .record .body { padding: clamp(36px, 5vw, 70px) clamp(24px, 5vw, 64px); }
+    .record h2 { font: 400 clamp(32px, 3.6vw, 44px)/1.1 var(--serif); letter-spacing: -.025em; }
+    .rows { margin-top: 20px; }
+    .rrow { display: grid; grid-template-columns: 112px 1fr 34px; gap: 18px; align-items: start; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+    .rrow .d b { display: block; font: 300 52px/1 var(--serif); letter-spacing: -.03em; }
+    .rrow .d span { display: block; margin-top: 6px; font-size: 13.5px; color: rgba(255,255,255,.7); }
+    .rrow h3 { font: 400 clamp(21px, 2.1vw, 26px)/1.18 var(--serif); letter-spacing: -.015em; }
+    .rrow p { margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.72); }
+    .rrow .go { display: grid; place-items: center; width: 34px; height: 26px; border-radius: 999px; background: rgba(255,255,255,.16); transition: background .25s, color .25s; }
+    a.rrow:hover .go { background: #fff; color: var(--accent-deep); }
+    .record .btn { margin-top: 30px; }
+
+    /* FAQ */
+    .faq { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq details { background: var(--panel); border-radius: 12px; }
+    .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 24px; font-size: 16.5px; font-weight: 500; cursor: pointer; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary svg { flex: none; width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.5; fill: none; transition: transform .3s; }
+    .faq details[open] summary svg { transform: rotate(45deg); }
+    .faq details p { padding: 0 24px 24px; color: #4d5157; max-width: 620px; }
+    .faq details a { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Closing + footer */
+    .closing { background: var(--panel); padding: clamp(70px, 8vw, 100px) 0 var(--pad); margin-top: clamp(72px, 9vw, 120px); }
+    .closing .top { text-align: center; }
+    .closing .mark { font-size: 44px; color: var(--ink); }
+    .closing h2 { margin: 18px auto 0; max-width: 560px; font: 400 clamp(40px, 5vw, 62px)/1.02 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+    .closing .top p { margin: 22px auto 30px; max-width: 400px; color: var(--muted); font-size: 18px; text-wrap: balance; }
+    .foot { margin-top: clamp(56px, 7vw, 84px); background: var(--card); border-radius: 22px; padding: clamp(20px, 2.6vw, 32px); }
+    .foot .grid { display: grid; grid-template-columns: minmax(0, 364px) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px clamp(24px, 4vw, 48px); }
+    .foot figure { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1 / 1.1; background: #7e7f80; grid-row: span 2; }
+    .foot figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+    .foot figure::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, transparent, rgba(20,22,26,.78)); }
+    .foot figcaption { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; color: #fff; font-size: 16px; line-height: 1.35; max-width: 230px; }
+    .foot h3 { font: 400 15.5px/1 var(--sans); color: var(--accent); margin: 10px 0 18px; }
+    .foot li { margin-bottom: 14px; font-size: 15.5px; }
+    .foot li a { transition: color .2s; } .foot li a:hover { color: var(--accent); }
+    .foot .say p { margin-top: 10px; font-size: 15.5px; color: #4d5157; max-width: 300px; }
+    .foot .say .mail { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 46px; padding: 0 6px 0 18px; border-radius: 999px; background: var(--panel); font-size: 15px; transition: background .2s; }
+    .foot .say .mail i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; }
+    .foot .say .mail:hover { background: #e6e2d8; }
+    .foot .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14.5px; }
+
+    /* Reveal */
+    .rv { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .rv.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rv { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: .01ms !important; }
+    }
+
+    @media (max-width: 1000px) {
+      .ind, .media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media .mcard:last-child { grid-column: 1 / -1; }
+      .foot .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .foot figure { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 16 / 12; }
+      .foot .say { grid-column: 1 / -1; }
+    }
+    @media (max-width: 820px) {
+      .nav .wrap { grid-template-columns: auto 1fr; height: 64px; }
+      .nav nav { display: none; }
+      .hero .wrap { grid-template-columns: 1fr; min-height: 0; }
+      .hero-copy { padding: 116px 0 0; }
+      .hero-photo { height: 440px; min-height: 0; margin-top: 8px; }
+      .hero-photo img { height: 100%; }
+      .feature { margin-top: 36px; }
+      .work, .about .wrap, .process .wrap, .record .panel { grid-template-columns: 1fr; }
+      .stick { position: relative; top: 0; aspect-ratio: 4 / 3; }
+      .step { min-height: 0; padding: 40px 0; }
+      .record figure { min-height: 300px; }
+      .record figure::after { background: linear-gradient(180deg, transparent 55%, var(--accent-deep)); }
+    }
+    @media (max-width: 600px) {
+      .ind, .media { grid-template-columns: 1fr; }
+      .feature { grid-template-columns: 128px 1fr; }
+      .feature .body { padding: 16px 18px; gap: 10px; }
+      .feature .t { font-size: 15.5px; }
+      .wcard { padding: 18px; }
+      .wcard figure { aspect-ratio: 16 / 9; }
+      .icard { min-height: 0; }
+      .rrow { grid-template-columns: 78px 1fr; }
+      .rrow .go { display: none; }
+      .rrow .d b { font-size: 40px; }
+      .eyebrow::before, .eyebrow::after { width: 26px; }
+      .hero .actions .btn { height: 46px; }
     }
   </style>
 </head>
-<body id="top" class="m-0 bg-desk font-sans text-[16px] leading-[1.6] text-ink antialiased selection:bg-ink selection:text-paper [&_a]:underline-offset-[5px] [&_a:focus-visible]:[outline:2px_solid_currentColor] [&_a:focus-visible]:outline-offset-[6px]">
-  <a class="absolute left-[24px] -top-[100px] z-10 bg-ink px-[16px] py-[8px] text-paper underline focus:top-[16px]" href="#main">Skip to content</a>
-  <div class="relative isolate mx-auto my-[12px] w-[calc(100%_-_24px)] bg-paper bg-[url(assets/paper-grain.svg)] px-[24px] shadow-[0_0_0_1px_#ffffff06,0_16px_64px_#0004] sheet:my-[40px] sheet:w-[min(100%_-_64px,1200px)] sheet:px-[clamp(48px,9vw,120px)]">
-    <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 -z-10 hidden w-[44px] border-dashed border-[#ffffff0c] bg-[radial-gradient(circle_at_50%_36px,var(--color-desk)_0_6px,#ffffff06_6px_7px,transparent_7px)] bg-[length:44px_72px] bg-repeat-y sheet:block left-0 border-r"></span>
-    <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 -z-10 hidden w-[44px] border-dashed border-[#ffffff0c] bg-[radial-gradient(circle_at_50%_36px,var(--color-desk)_0_6px,#ffffff06_6px_7px,transparent_7px)] bg-[length:44px_72px] bg-repeat-y sheet:block right-0 border-l"></span>
-    <header class="flex items-center justify-between gap-[16px] border-b border-rule py-[24px] text-[12px] phone:gap-[24px] phone:text-[14px] sheet:py-[32px]">
-      <a class="font-semibold tracking-[-.02em] no-underline hover:underline" href="#top" aria-label="Nicholas Biuso, back to top">Nicholas Biuso</a>
-      <nav class="flex gap-[16px] phone:gap-[20px] sheet:gap-[28px]" aria-label="Main navigation">
-        <a class="text-muted no-underline hover:text-ink hover:underline" href="#work">Work</a>
-        <a class="text-muted no-underline hover:text-ink hover:underline" href="#about">About</a>
-        <a class="text-muted no-underline hover:text-ink hover:underline" href="#contact">Contact</a>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#media">Media</a></li>
+        </ul>
       </nav>
-    </header>
-    <main id="main">
-      <section class="grid grid-cols-[1fr] items-center gap-[28px] py-[56px] phone:grid-cols-[1fr_160px] phone:py-[72px] sheet:grid-cols-[1fr_180px] sheet:gap-y-0 sheet:pt-[100px] sheet:pb-[96px] wide:grid-cols-[1fr_280px] wide:gap-x-[48px]" aria-labelledby="intro-title">
-        <div>
-          <p class="text-[11px] font-medium tracking-[.12em] text-muted uppercase">Founder · Operator · Systems builder</p>
-          <h1 id="intro-title" class="mt-[16px] text-[48px] leading-[1.06] font-medium tracking-[-.065em] phone:mt-[22px] phone:text-[clamp(42px,7vw,54px)] sheet:text-[48px] wide:text-[clamp(46px,6.4vw,72px)]">Building businesses.<br />Making things work.</h1>
-          <p class="mt-[20px] max-w-[510px] text-[16px] leading-[1.65] text-muted phone:mt-[26px] sheet:text-[18px]">I'm Nicholas. I build businesses and the systems behind them — from oral care to software, custom CRMs, and the everyday work in between.</p>
-          <a class="mt-[22px] inline-flex items-center gap-[12px] text-[14px] no-underline hover:underline phone:mt-[28px]" href="#work">A few things I've built <span class="text-[18px] leading-none" aria-hidden="true">↓</span></a>
-        </div>
-        <img class="row-start-1 block h-[200px] w-[160px] object-cover object-[center_22%] grayscale phone:row-auto sheet:h-[224px] sheet:w-[180px] wide:h-[350px] wide:w-[280px]" src="assets/nick-headshot.jpg" alt="Portrait of Nicholas Biuso" width="280" height="350" />
-      </section>
-      <section class="border-t border-rule pt-[28px] pb-[48px] sheet:pb-[64px]" id="press" aria-labelledby="press-title">
-        <h2 class="sr-only" id="press-title">Press</h2>
-        <div class="grid gap-[32px] sheet:grid-cols-2 sheet:gap-[48px]">
-          <div>
-            <h3 class="text-[11px] font-medium tracking-[.12em] text-muted uppercase">On air</h3>
-            <ul class="mt-[18px] flex flex-wrap items-center gap-x-[36px] gap-y-[22px] sheet:gap-x-[48px]">
-              <li><a class="text-muted no-underline opacity-90 transition-[color,opacity] duration-[200ms] hover:text-ink hover:opacity-100" target="_blank" rel="noopener" href="https://newtothestreet.com/video/ai-enhanced-smile-design-dental-wellness-guaranteeth-founder-on-oral-health-innovation/" aria-label="Bloomberg Television"><span class="text-[24px] font-extrabold tracking-[-.04em]">Bloomberg</span> <span class="text-[9px] font-semibold tracking-[.2em] uppercase">Television</span></a></li>
-              <li><a class="text-muted no-underline opacity-90 transition-[color,opacity] duration-[200ms] hover:text-ink hover:opacity-100" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5iaQmEP-f6w&amp;t=148s" aria-label="NYSE interview"><span class="rounded-[3px] border-2 border-current px-[7px] py-[1px] text-[17px] font-black tracking-[.08em]">NYSE</span></a></li>
-              <li><a class="text-muted no-underline opacity-90 transition-[color,opacity] duration-[200ms] hover:text-ink hover:opacity-100" target="_blank" rel="noopener" href="https://newtothestreet.com/video/ai-enhanced-smile-design-dental-wellness-guaranteeth-founder-on-oral-health-innovation/" aria-label="New to The Street"><span class="text-[15px] font-semibold tracking-[.06em] uppercase">New to The Street</span></a></li>
-            </ul>
-            <p class="mt-[18px] max-w-[440px] text-[12px] leading-[1.6] text-muted">Interviewed three times on the floor of the NYSE. Two segments aired nationwide on Bloomberg Television via New to The Street.</p>
+      <a class="mark" href="#top" aria-label="Nicholas Biuso, back to top">N<span>/</span>B</a>
+      <a class="cta" href="#contact">Let's Connect</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Founder of YesSmile.AI &amp; GuaranTeeth</p>
+          <h1 id="hero-title">Founder, Operator and Systems Builder</h1>
+          <p class="lede">I build businesses and the software behind them, so teams can sell more, run cleaner and spend their time on the work that matters.</p>
+          <div class="actions">
+            <a class="btn light" href="#contact">Let's Work Together <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+            <a class="btn plain" href="#work">See What I Build</a>
           </div>
-          <div>
-            <h3 class="text-[11px] font-medium tracking-[.12em] text-muted uppercase">Press releases</h3>
-            <ul class="mt-[18px] flex flex-wrap items-center gap-x-[36px] gap-y-[22px] sheet:gap-x-[48px]">
-              <li><a class="text-muted no-underline opacity-90 transition-[color,opacity] duration-[200ms] hover:text-ink hover:opacity-100" target="_blank" rel="noopener" href="https://www.usatoday.com/press-release/story/33673/new-to-the-street-broadcasts-nationwide-on-bloomberg-television-featuring-opportunities-to-considertm-across-artificial-intelligence-healthcare-innovation-fintech-digital-assets-and-commoditie/" aria-label="USA TODAY"><span class="inline-flex items-center gap-[8px] text-[21px] font-extrabold tracking-[-.02em]"><span class="size-[20px] rounded-full bg-current"></span>USA TODAY</span></a></li>
-              <li><a class="text-muted no-underline opacity-90 transition-[color,opacity] duration-[200ms] hover:text-ink hover:opacity-100" target="_blank" rel="noopener" href="https://www.nasdaq.com/press-release/new-street-broadcasts-nationwide-bloomberg-television-featuring-opportunities" aria-label="Nasdaq"><span class="inline-flex items-center gap-[5px] text-[22px] font-bold tracking-[-.03em]"><svg class="size-[20px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 2h6l-8 20h-6z"/><path d="M3 14l2.6-6.5h5.2L8.2 14z" opacity=".6"/></svg>Nasdaq</span></a></li>
-              <li><a class="text-muted no-underline opacity-90 transition-[color,opacity] duration-[200ms] hover:text-ink hover:opacity-100" target="_blank" rel="noopener" href="https://www.clarionledger.com/press-release/story/155985/new-to-the-street-broadcasts-nationwide-on-bloomberg-television-featuring-opportunities-to-considertm-across-artificial-intelligence-healthcare-innovation-fintech-digital-assets-and-commoditie/" aria-label="The Clarion-Ledger"><span class="font-[Georgia,serif] text-[21px]">The Clarion-Ledger</span></a></li>
-            </ul>
-            <p class="mt-[18px] max-w-[440px] text-[12px] leading-[1.6] text-muted">New to The Street press releases published on USA TODAY, Nasdaq and the Clarion-Ledger.</p>
-          </div>
-        </div>
-      </section>
-      <section id="work" aria-labelledby="work-title">
-        <div class="flex items-baseline justify-between gap-[16px] border-b border-ink pb-[18px]">
-          <h2 class="text-[11px] font-medium tracking-[.12em] text-muted uppercase" id="work-title">Selected work</h2>
-          <p class="text-[11px] text-muted phone:text-[12px]">Businesses &amp; systems</p>
-        </div>
-        <article class="grid grid-cols-[24px_1fr] items-baseline gap-x-[16px] gap-y-[12px] border-b border-rule py-[24px] phone:grid-cols-[24px_1fr_1.15fr] phone:gap-y-[16px] phone:py-[30px] sheet:grid-cols-[40px_1fr_1.25fr] sheet:gap-[24px]">
-          <span class="text-[12px] text-muted tabular-nums" aria-hidden="true">01</span>
-          <div><h3 class="text-[20px] leading-[1.3] font-medium tracking-[-.035em] sheet:text-[22px]">YesSmile</h3><p class="mt-[5px] text-[12px] text-muted">Software</p></div>
-          <p class="col-start-2 max-w-[400px] text-[14px] leading-[1.7] text-muted phone:col-auto">Building a software business, informed by the realities of running one.</p>
-        </article>
-        <article class="grid grid-cols-[24px_1fr] items-baseline gap-x-[16px] gap-y-[12px] border-b border-rule py-[24px] phone:grid-cols-[24px_1fr_1.15fr] phone:gap-y-[16px] phone:py-[30px] sheet:grid-cols-[40px_1fr_1.25fr] sheet:gap-[24px]">
-          <span class="text-[12px] text-muted tabular-nums" aria-hidden="true">02</span>
-          <div><h3 class="text-[20px] leading-[1.3] font-medium tracking-[-.035em] sheet:text-[22px]">GuaranTeeth</h3><p class="mt-[5px] text-[12px] text-muted">Oral care</p></div>
-          <p class="col-start-2 max-w-[400px] text-[14px] leading-[1.7] text-muted phone:col-auto">Building and scaling an oral care business, from the product to the operations behind it.</p>
-        </article>
-        <article class="grid grid-cols-[24px_1fr] items-baseline gap-x-[16px] gap-y-[12px] border-b border-rule py-[24px] phone:grid-cols-[24px_1fr_1.15fr] phone:gap-y-[16px] phone:py-[30px] sheet:grid-cols-[40px_1fr_1.25fr] sheet:gap-[24px]">
-          <span class="text-[12px] text-muted tabular-nums" aria-hidden="true">03</span>
-          <div><h3 class="text-[20px] leading-[1.3] font-medium tracking-[-.035em] sheet:text-[22px]">Custom systems</h3><p class="mt-[5px] text-[12px] text-muted">Consulting &amp; development</p></div>
-          <p class="col-start-2 max-w-[400px] text-[14px] leading-[1.7] text-muted phone:col-auto">CRMs, sales tools, and automation built around how a team actually works.</p>
-        </article>
-      </section>
-      <section class="pt-[56px] sheet:pt-[72px]" id="photos" aria-labelledby="photos-title">
-        <div class="flex items-baseline justify-between gap-[16px] border-b border-ink pb-[18px]">
-          <h2 class="text-[11px] font-medium tracking-[.12em] text-muted uppercase" id="photos-title">In the work</h2>
-          <p class="text-[11px] text-muted phone:text-[12px]">A few moments along the way</p>
-        </div>
-        <div class="mt-[24px] grid grid-cols-2 gap-[12px] sheet:grid-cols-10 sheet:gap-[16px]">
-          <figure class="relative m-0 min-w-0 overflow-hidden rounded-[14px] bg-[#181818] sheet:rounded-[18px] col-span-full aspect-[4/3] sheet:col-span-6 sheet:aspect-square">
-            <img class="absolute inset-0 block size-full object-cover grayscale" src="assets/presenting-nyc.jpg" alt="Nicholas Biuso presenting the 100-Point AI System in New York City" width="1400" height="1050" loading="lazy" decoding="async" />
-          </figure>
-          <figure class="relative m-0 min-w-0 overflow-hidden rounded-[14px] bg-[#181818] sheet:rounded-[18px] col-span-1 aspect-[3/4] sheet:col-span-4 sheet:aspect-auto">
-            <img class="absolute inset-0 block size-full object-cover grayscale" src="assets/office-nyc.jpg" alt="Nicholas Biuso working from a Manhattan office" width="1050" height="1400" loading="lazy" decoding="async" />
-          </figure>
-          <figure class="relative m-0 min-w-0 overflow-hidden rounded-[14px] bg-[#181818] sheet:rounded-[18px] col-span-1 aspect-[3/4] sheet:col-span-3">
-            <img class="absolute inset-0 block size-full object-cover grayscale object-[50%_60%]" src="assets/stage-hyatt-regency.jpg" alt="Nicholas Biuso speaking at the Hyatt Regency with GuaranTeeth partners" width="1050" height="1400" loading="lazy" decoding="async" />
-          </figure>
-          <figure class="relative m-0 min-w-0 overflow-hidden rounded-[14px] bg-[#181818] sheet:rounded-[18px] col-span-1 aspect-square sheet:col-span-3 sheet:aspect-auto">
-            <img class="absolute inset-0 block size-full object-cover grayscale object-[50%_22%]" src="assets/nick-headshot.jpg" alt="Portrait of Nicholas Biuso" width="933" height="1400" loading="lazy" decoding="async" />
-          </figure>
-          <figure class="relative m-0 min-w-0 overflow-hidden rounded-[14px] bg-[#181818] sheet:rounded-[18px] col-span-1 aspect-square sheet:col-span-4 sheet:aspect-auto">
-            <img class="absolute inset-0 block size-full object-cover grayscale object-[65%_50%]" src="assets/team-working-session.jpg" alt="Nicholas Biuso in a working session with a client team" width="1400" height="1050" loading="lazy" decoding="async" />
-          </figure>
-        </div>
-      </section>
-      <section class="grid grid-cols-1 gap-[22px] py-[48px] phone:grid-cols-[1fr_2fr] phone:gap-[24px] phone:py-[64px] sheet:gap-[48px] sheet:py-[80px]" id="about" aria-labelledby="about-title">
-        <h2 class="pt-[5px] text-[11px] font-medium tracking-[.12em] text-muted uppercase" id="about-title">A little about me</h2>
-        <div class="max-w-[560px] [&>p+p]:mt-[18px] [&>p+p]:text-muted">
-          <p>I'm an operator first, then a builder. Running my own companies taught me that good systems make a real difference — to the business and the people doing the work.</p>
-          <p>Today, I bring those lessons to teams across dental, real estate, medical supply, payments, and lending. I like clear processes, useful software, and doing what I say I'll do.</p>
-        </div>
-      </section>
-      <section class="grid grid-cols-[1fr] items-center gap-[28px] border-t border-rule pt-[36px] pb-[40px] phone:grid-cols-[minmax(0,1fr)_120px] phone:gap-[24px] phone:pt-[46px] phone:pb-[50px] sheet:grid-cols-[minmax(0,1fr)_140px] sheet:gap-[48px]" id="contact" aria-labelledby="contact-title">
-        <div>
-          <p class="text-[11px] font-medium tracking-[.12em] text-muted uppercase">Get in touch</p>
-          <h2 id="contact-title" class="mt-[12px] mb-[20px] text-[clamp(30px,4vw,42px)] leading-[1.2] font-normal tracking-[-.045em]">Have something in mind?</h2>
-          <a class="inline-flex items-center gap-[18px] text-[16px] underline decoration-[1px]" href="mailto:nick@guaranteeth.net">nick@guaranteeth.net <span class="text-[18px] leading-none" aria-hidden="true">↗</span></a>
-        </div>
-        <div class="relative w-[120px] justify-self-end phone:justify-self-auto sheet:w-[140px]">
-          <a class="group relative grid size-[120px] place-items-center rounded-full no-underline hover:no-underline sheet:size-[140px]" href="mailto:nick@guaranteeth.net" aria-label="Email Nicholas Biuso — let's make your project work">
-            <svg class="absolute inset-0 size-full origin-center animate-badge-turn fill-muted group-hover:fill-ink group-hover:[animation-play-state:paused] group-focus-visible:fill-ink group-focus-visible:[animation-play-state:paused] motion-reduce:animate-none" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
-              <defs>
-                <path id="contact-badge-path" d="M 70,16 a 54,54 0 1,1 0,108 a 54,54 0 1,1 0,-108" />
-              </defs>
-              <text class="font-mono text-[10px] font-medium"><textPath href="#contact-badge-path" textLength="339.29" lengthAdjust="spacing">LET’S MAKE IT WORK · LET’S MAKE IT WORK · </textPath></text>
-            </svg>
-            <span class="grid size-[58px] place-items-center rounded-full border border-rule transition-[background-color,color] duration-[200ms] ease-[ease] group-hover:bg-ink group-hover:text-paper group-focus-visible:bg-ink group-focus-visible:text-paper motion-reduce:transition-none" aria-hidden="true">
-              <svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg>
+          <a class="feature" href="#media">
+            <span class="thumb"><img src="assets/video-yessmile.jpg" alt="" width="1280" height="720" /><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span></span>
+            <span class="body">
+              <span class="tag">On air · NYSE floor</span>
+              <span class="t">YesSmile.AI on New to The Street, aired on Bloomberg Television</span>
+              <span class="chip">Watch the interviews</span>
             </span>
           </a>
         </div>
-      </section>
-    </main>
-    <footer class="flex justify-between gap-[16px] border-t border-rule pt-[24px] pb-[32px] text-[11px] text-muted phone:gap-[24px] phone:text-[12px]">
-      <p>© Nicholas Biuso</p>
-      <a class="no-underline hover:underline" href="#top">Back to top <span aria-hidden="true">↑</span></a>
-    </footer>
-  </div>
+        <div class="hero-photo"><img src="assets/nick-hero.jpg" alt="Portrait of Nicholas Biuso" width="740" height="1250" fetchpriority="high" /></div>
+      </div>
+    </section>
+
+    <!-- STATEMENT -->
+    <section class="statement" aria-labelledby="statement-title">
+      <div class="wrap">
+        <p class="eyebrow rv">About Nicholas</p>
+        <h2 id="statement-title" class="rv" data-fill>Useful software, clear processes &amp; systems built around how a team actually works.</h2>
+        <div class="row rv">
+          <a class="btn" href="#contact">Let's Work Together <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+          <p class="seen"><span class="nyse">NYSE</span><span>Interviewed three times<b>on the NYSE floor</b></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" aria-label="What I build">
+      <div class="wrap work">
+        <a class="wcard rv" href="https://www.yessmile.ai/" target="_blank" rel="noopener">
+          <header><span class="num">01</span><h3>YesSmile.AI</h3><svg class="arrow i" viewBox="0 0 26 26"><path d="M4 13h18M15 6l7 7-7 7"/></svg></header>
+          <p class="kind">Software · Dental</p>
+          <figure><img src="assets/office-nyc.jpg" alt="Nicholas Biuso working from a Manhattan office" width="1050" height="1400" loading="lazy" style="object-position:50% 38%" /></figure>
+          <p class="desc">The AI platform that builds treatment presentations, answers patient questions and helps dental practices win case acceptance.</p>
+        </a>
+        <a class="wcard rv" style="--d:.08s" href="#media">
+          <header><span class="num">02</span><h3>GuaranTeeth</h3><svg class="arrow i" viewBox="0 0 26 26"><path d="M4 13h18M15 6l7 7-7 7"/></svg></header>
+          <p class="kind">Oral care</p>
+          <figure><img src="assets/stage-hyatt-regency.jpg" alt="Nicholas Biuso on stage at the Hyatt Regency presenting GuaranTeeth" width="1050" height="1400" loading="lazy" style="object-position:50% 58%" /></figure>
+          <p class="desc">An oral care brand built from the product up, in collaboration with dentists, and the operations that carry it.</p>
+        </a>
+        <a class="wcard rv" href="#industries">
+          <header><span class="num">03</span><h3>Custom CRM &amp; Sales Systems</h3><svg class="arrow i" viewBox="0 0 26 26"><path d="M4 13h18M15 6l7 7-7 7"/></svg></header>
+          <p class="kind">Consulting &amp; development</p>
+          <figure><img src="assets/team-working-session.jpg" alt="Nicholas Biuso in a working session with a client team" width="1400" height="1050" loading="lazy" style="object-position:60% 35%" /></figure>
+          <p class="desc">CRMs, sales tools and automation designed around the way your people already sell and serve.</p>
+        </a>
+        <a class="wcard rv" style="--d:.08s" href="#process">
+          <header><span class="num">04</span><h3>AI in Every Workflow</h3><svg class="arrow i" viewBox="0 0 26 26"><path d="M4 13h18M15 6l7 7-7 7"/></svg></header>
+          <p class="kind">The 100-Point AI System</p>
+          <figure><img src="assets/presenting-nyc.jpg" alt="Nicholas Biuso presenting the 100-Point AI System in New York City" width="1400" height="1050" loading="lazy" style="object-position:50% 38%" /></figure>
+          <p class="desc">A working map for putting AI into the day-to-day: voice agents, scheduling, supply chain and revenue.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- FEATURED ON -->
+    <section class="featured" aria-labelledby="featured-title">
+      <div class="wrap rv">
+        <p class="k" id="featured-title">As featured on</p>
+        <ul class="logos">
+          <li><a class="lg-bloom" target="_blank" rel="noopener" href="https://newtothestreet.com/video/ai-enhanced-smile-design-dental-wellness-guaranteeth-founder-on-oral-health-innovation/" aria-label="Bloomberg Television"><b>Bloomberg</b><i>Television</i></a></li>
+          <li><a class="lg-nyse" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5iaQmEP-f6w&amp;t=148s" aria-label="NYSE floor interview">NYSE</a></li>
+          <li><a class="lg-ntts" target="_blank" rel="noopener" href="https://newtothestreet.com/video/ai-enhanced-smile-design-dental-wellness-guaranteeth-founder-on-oral-health-innovation/">New to The Street</a></li>
+          <li><a class="lg-usa" target="_blank" rel="noopener" href="https://www.usatoday.com/press-release/story/33673/new-to-the-street-broadcasts-nationwide-on-bloomberg-television-featuring-opportunities-to-considertm-across-artificial-intelligence-healthcare-innovation-fintech-digital-assets-and-commoditie/">USA TODAY</a></li>
+          <li><a class="lg-nasdaq" target="_blank" rel="noopener" href="https://www.nasdaq.com/press-release/new-street-broadcasts-nationwide-bloomberg-television-featuring-opportunities">Nasdaq</a></li>
+          <li><a class="lg-clarion" target="_blank" rel="noopener" href="https://www.clarionledger.com/press-release/story/155985/new-to-the-street-broadcasts-nationwide-on-bloomberg-television-featuring-opportunities-to-considertm-across-artificial-intelligence-healthcare-innovation-fintech-digital-assets-and-commoditie/">The Clarion-Ledger</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about sec" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <figure class="rv"><img src="assets/nick-headshot.jpg" alt="Portrait of Nicholas Biuso" width="933" height="1400" loading="lazy" /></figure>
+        <div class="txt rv" style="--d:.1s">
+          <p class="eyebrow">About me</p>
+          <h2 id="about-title">Hi, I'm Nicholas.</h2>
+          <p class="sub">An operator first, then a builder.</p>
+          <p>Running my own companies taught me that good systems make a real difference, to the business and to the people doing the work.</p>
+          <p>Today I bring those lessons to teams across dental, real estate, medical supply, payments and lending. I like clear processes, useful software, and doing what I say I'll do.</p>
+          <p class="sign">Nicholas Biuso</p>
+          <dl>
+            <div><dt>Software</dt><dd>YesSmile.AI</dd></div>
+            <div><dt>Oral care</dt><dd>GuaranTeeth</dd></div>
+            <div><dt>Based in</dt><dd>New York</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section class="sec" id="industries" aria-labelledby="industries-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 id="industries-title">Software for the industries I serve</h2>
+          <p>Different businesses, the same problem: the work outgrew the tools. I build the system that fits.</p>
+        </div>
+        <div class="ind">
+          <article class="icard rv">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M7.5 3C5 3 3.5 5 3.5 7.5c0 2.4 1 3.6 1.5 6 .5 2.6 1 7.5 2.8 7.5 1.7 0 1.2-5.5 4.2-5.500s2.5 5.5 4.2 5.500c1.8 0 2.3-4.9 2.8-7.5.5-2.4 1.5-3.6 1.5-6C20.5 5 19 3 16.5 3c-1.9 0-2.8 1-4.5 1S9.4 3 7.5 3z"/></svg></span>
+            <p class="k">01 · Dental</p>
+            <h3>Dental practices</h3>
+            <p>Treatment presentations, patient CRM and AI follow-up that turn consults into accepted cases.</p>
+            <p class="tagline">Powered by YesSmile.AI</p>
+          </article>
+          <article class="icard rv" style="--d:.06s">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.500M5.5 9.800V20h13V9.800M10 20v-5.500h4V20"/></svg></span>
+            <p class="k">02 · Real estate</p>
+            <h3>Real estate teams</h3>
+            <p>One pipeline for every lead, follow-up and deal, so nothing depends on someone's memory.</p>
+            <p class="tagline">Custom CRM</p>
+          </article>
+          <article class="icard rv" style="--d:.12s">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16zM3.5 8 12 12.5 20.5 8M12 12.500v8"/></svg></span>
+            <p class="k">03 · Medical supply</p>
+            <h3>Medical supply</h3>
+            <p>Orders, accounts and reps in one place, with the reporting an operator needs to run the day.</p>
+            <p class="tagline">Sales &amp; operations tools</p>
+          </article>
+          <article class="icard rv">
+            <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 14.500h3.5"/></svg></span>
+            <p class="k">04 · Payments</p>
+            <h3>Payments</h3>
+            <p>Sales systems for merchant teams: clean pipelines, faster onboarding and visibility by rep.</p>
+            <p class="tagline">CRM &amp; automation</p>
+          </article>
+          <article class="icard rv" style="--d:.06s">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4z"/></svg></span>
+            <p class="k">05 · Lending</p>
+            <h3>Lending</h3>
+            <p>From application to funded, every file tracked and every next step assigned.</p>
+            <p class="tagline">Pipeline &amp; workflow software</p>
+          </article>
+          <a class="icard own rv" style="--d:.12s" href="#contact">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+            <p class="k">Next</p>
+            <h3>Your industry</h3>
+            <p>If your team has outgrown spreadsheets and off-the-shelf tools, let's look at what a system built for you would do.</p>
+            <p class="tagline">Start a conversation →</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="wrap" style="display:block">
+        <div class="head rv">
+          <h2 id="process-title">A practical path from Problem to System</h2>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="stick rv" aria-hidden="true">
+          <img class="on" src="assets/team-working-session.jpg" alt="" loading="lazy" style="object-position:62% 50%" />
+          <img src="assets/presenting-nyc.jpg" alt="" loading="lazy" style="object-position:56% 50%" />
+          <img src="assets/office-nyc.jpg" alt="" loading="lazy" style="object-position:60% 40%" />
+        </div>
+        <ol>
+          <li class="step" data-step="0">
+            <p class="k">01 — Operate</p>
+            <h3>Start with how the work gets done</h3>
+            <p>Before any software, I sit with the people doing the job. Where do deals stall? What gets typed twice? What does the owner check every morning?</p>
+            <div class="note"><b>The intention</b><span>Understand the business the way an operator would, not the way a vendor would.</span></div>
+          </li>
+          <li class="step" data-step="1">
+            <p class="k">02 — Build</p>
+            <h3>Design the system around the team</h3>
+            <p>Then I build the CRM, the sales tools and the automation to match that reality, and put AI where it removes real work instead of adding a new screen to learn.</p>
+            <div class="note"><b>The shift</b><span>The team stops bending to the tool. The tool fits the team.</span></div>
+          </li>
+          <li class="step" data-step="2">
+            <p class="k">03 — Run</p>
+            <h3>Make it work every day</h3>
+            <p>A system only counts once people use it. I stay through rollout, tighten what gets in the way, and leave you with numbers you can run the business on.</p>
+            <div class="note"><b>The momentum</b><span>Cleaner operations, a clearer pipeline, and time back for the work that grows the company.</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="sec" id="media" aria-labelledby="media-title" style="padding-top:clamp(40px,5vw,60px)">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 id="media-title">On air &amp; in the press</h2>
+          <p>Interviews from the floor of the New York Stock Exchange, on both companies.</p>
+        </div>
+        <div class="media">
+          <article class="mcard rv">
+            <button class="frame" type="button" data-video="5iaQmEP-f6w" data-start="148" aria-label="Play: Yes Smile AI Is Transforming Dentistry With Smarter Patient Experience">
+              <img src="assets/video-yessmile.jpg" alt="" width="1280" height="720" loading="lazy" />
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.500v13l11-6.500z"/></svg></span>
+            </button>
+            <div class="body">
+              <p class="k">Interview · YesSmile.AI</p>
+              <h3>Yes Smile AI Is Transforming Dentistry</h3>
+              <p>On the NYSE floor with New to The Street, on how AI changes the patient experience in a dental practice.</p>
+              <a class="chip" href="https://www.youtube.com/watch?v=5iaQmEP-f6w&amp;t=148s" target="_blank" rel="noopener">Watch on YouTube</a>
+            </div>
+          </article>
+          <article class="mcard rv" style="--d:.08s">
+            <button class="frame" type="button" data-video="eargZOC2HmI" aria-label="Play: AI-Enhanced Smile Design and Dental Wellness, GuaranTeeth founder on oral health innovation">
+              <img src="assets/video-guaranteeth.jpg" alt="" width="1280" height="720" loading="lazy" />
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.500v13l11-6.500z"/></svg></span>
+            </button>
+            <div class="body">
+              <p class="k">Interview · GuaranTeeth</p>
+              <h3>AI-Enhanced Smile Design &amp; Dental Wellness</h3>
+              <p>With host Janet Alvarez and Dr. Robin Pruitt, on GuaranTeeth and where oral health is heading.</p>
+              <a class="chip" href="https://newtothestreet.com/video/ai-enhanced-smile-design-dental-wellness-guaranteeth-founder-on-oral-health-innovation/" target="_blank" rel="noopener">View on New to The Street</a>
+            </div>
+          </article>
+          <article class="mcard rv" style="--d:.16s">
+            <div class="frame paper">
+              <div class="stack"><span class="lg-usa">USA TODAY</span><span class="lg-nasdaq">Nasdaq</span><span class="lg-clarion">The Clarion-Ledger</span></div>
+            </div>
+            <div class="body">
+              <p class="k">Press release</p>
+              <h3>Broadcast nationwide on Bloomberg Television</h3>
+              <p>New to The Street's broadcast announcement, featuring the YesSmile.AI segment.</p>
+              <a class="chip" href="https://www.nasdaq.com/press-release/new-street-broadcasts-nationwide-bloomberg-television-featuring-opportunities" target="_blank" rel="noopener">Read on Nasdaq</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECORD -->
+    <section class="record" aria-labelledby="record-title">
+      <div class="wrap">
+        <div class="panel rv">
+          <figure><img src="assets/stage-hyatt-regency.jpg" alt="Nicholas Biuso speaking on stage at the Hyatt Regency" width="1050" height="1400" loading="lazy" /></figure>
+          <div class="body">
+            <h2 id="record-title">On the Record</h2>
+            <div class="rows">
+              <a class="rrow" href="https://www.youtube.com/watch?v=5iaQmEP-f6w&amp;t=148s" target="_blank" rel="noopener">
+                <span class="d"><b>02</b><span>Aired nationwide</span></span>
+                <span><h3>Two segments on Bloomberg Television</h3><p>YesSmile.AI ~ GuaranTeeth ~ via New to The Street</p></span>
+                <span class="go"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+              <a class="rrow" href="#media">
+                <span class="d"><b>03</b><span>Interviews</span></span>
+                <span><h3>On the floor of the New York Stock Exchange</h3><p>Software ~ Oral care ~ AI in dentistry</p></span>
+                <span class="go"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+              <a class="rrow" href="#industries">
+                <span class="d"><b>05</b><span>Industries</span></span>
+                <span><h3>Systems in daily use across five industries</h3><p>Dental ~ Real estate ~ Medical supply ~ Payments ~ Lending</p></span>
+                <span class="go"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+            </div>
+            <a class="btn light" href="#contact">Invite Nicholas to speak <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq" aria-labelledby="faq-title" style="padding-bottom:0">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <div class="faq rv">
+          <details>
+            <summary>What does Nicholas build?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
+            <p>Two companies, YesSmile.AI in software and GuaranTeeth in oral care, plus custom CRMs, sales tools and automation for teams that have outgrown off-the-shelf software.</p>
+          </details>
+          <details>
+            <summary>Which industries does he work with?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
+            <p>Dental, real estate, medical supply, payments and lending. The common thread is a sales or service team whose process is carrying more than its tools can hold.</p>
+          </details>
+          <details>
+            <summary>What is YesSmile.AI?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
+            <p>An AI platform for dental practices. It builds treatment presentations, answers patient questions, manages the patient pipeline and follows up on unscheduled treatment. See <a href="https://www.yessmile.ai/" target="_blank" rel="noopener">yessmile.ai</a>.</p>
+          </details>
+          <details>
+            <summary>Does Nicholas speak at events?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
+            <p>Yes. He has presented to dental audiences and business groups on AI, sales systems and operations, and has been interviewed on the floor of the NYSE. Reach out with your event details.</p>
+          </details>
+          <details>
+            <summary>How do we start working together?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
+            <p>Send an email with what your team does and where the work is getting stuck. The first conversation is about the business, not the software.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CLOSING + FOOTER -->
+  <footer class="closing" id="contact">
+    <div class="wrap">
+      <div class="top rv">
+        <div class="mark" aria-hidden="true">N<span>/</span>B</div>
+        <h2>Ready to make it work?</h2>
+        <p>Whether you're building, scaling, or fixing what's slowing the team down, let's talk.</p>
+        <a class="btn" href="mailto:nick@guaranteeth.net">Start a Conversation <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+      </div>
+      <div class="foot rv">
+        <div class="grid">
+          <figure><img src="assets/nick-headshot.jpg" alt="" width="933" height="1400" loading="lazy" /><figcaption>Building businesses and the systems behind them.</figcaption></figure>
+          <nav aria-label="Footer: site">
+            <h3>Site</h3>
+            <ul>
+              <li><a href="#top">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#work">Work</a></li>
+              <li><a href="#industries">Industries</a></li>
+              <li><a href="#media">Media</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Footer: companies and contact">
+            <h3>Companies</h3>
+            <ul>
+              <li><a href="https://www.yessmile.ai/" target="_blank" rel="noopener">YesSmile.AI</a></li>
+              <li><a href="#media">GuaranTeeth</a></li>
+            </ul>
+            <h3 style="margin-top:28px">Connect</h3>
+            <ul>
+              <li><a href="mailto:nick@guaranteeth.net">Email me</a></li>
+              <li><a href="https://www.linkedin.com/in/nicholas-biuso-0b20701b3/" target="_blank" rel="noopener">LinkedIn</a></li>
+            </ul>
+          </nav>
+          <div class="say">
+            <a class="mail" href="mailto:nick@guaranteeth.net"><span>nick@guaranteeth.net</span><i><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+            <p>Tell me what your team does and where the work is getting stuck. I read every note.</p>
+          </div>
+        </div>
+        <div class="base">
+          <p>© <span id="yr">2026</span> Nicholas Biuso. All rights reserved</p>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      var hero = document.querySelector('.hero');
+      function onScroll() { nav.classList.toggle('solid', window.scrollY > hero.offsetHeight - 80); }
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      // Reveal on scroll
+      var rv = document.querySelectorAll('.rv');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        rv.forEach(function (el) { io.observe(el); });
+
+        // Process: swap the sticky image as each step reaches the middle
+        var imgs = document.querySelectorAll('.stick img');
+        var so = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var n = +e.target.dataset.step;
+            imgs.forEach(function (im, i) { im.classList.toggle('on', i === n); });
+          });
+        }, { rootMargin: '-45% 0px -45% 0px' });
+        document.querySelectorAll('.step').forEach(function (s) { so.observe(s); });
+      } else { rv.forEach(function (el) { el.classList.add('in'); }); }
+
+      // Statement: words darken as the block scrolls through the viewport
+      var fill = document.querySelector('[data-fill]');
+      if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        fill.innerHTML = fill.textContent.trim().split(/\s+/).map(function (w) { return '<span style="color:inherit">' + w.replace(/&/g, '&amp;') + '</span>'; }).join(' ');
+        var words = fill.querySelectorAll('span');
+        var paint = function () {
+          var r = fill.getBoundingClientRect(), vh = window.innerHeight;
+          var p = Math.min(1, Math.max(0, (vh * .92 - r.top) / (vh * .5)));
+          var n = Math.round(p * words.length);
+          words.forEach(function (w, i) { w.style.color = i < n ? '' : 'inherit'; });
+        };
+        window.addEventListener('scroll', paint, { passive: true }); paint();
+      }
+
+      // Click-to-play video (nothing loads from YouTube until asked)
+      document.querySelectorAll('[data-video]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0' + (b.dataset.start ? '&start=' + b.dataset.start : '');
+          f.title = b.getAttribute('aria-label').replace(/^Play: /, '');
+          f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          f.referrerPolicy = 'strict-origin-when-cross-origin';
+          f.allowFullscreen = true;
+          var d = document.createElement('div'); d.className = 'frame'; d.appendChild(f);
+          b.replaceWith(d);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
