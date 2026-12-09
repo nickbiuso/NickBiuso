@@ -250,6 +250,56 @@
     .foot .say .mail:hover { background: #e6e2d8; }
     .foot .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14.5px; }
 
+    /* 3D layers */
+    .net { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.6s ease; }
+    .net.on { opacity: 1; }
+    .hero-photo { z-index: 1; }
+
+    /* NYSE story */
+    .nyse-story { background: #121418; color: #fff; overflow: hidden; }
+    .nyse-story .wrap { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+    .nyse-story .eyebrow { color: #9fb6e0; }
+    .nyse-story h2 { margin-top: 18px; font: 400 clamp(38px, 4.6vw, 60px)/1.04 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
+    .nyse-story .lead { margin-top: 20px; max-width: 520px; color: rgba(255,255,255,.74); font-size: 17px; }
+    .reel { position: relative; aspect-ratio: 9 / 15.5; max-height: 760px; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 40px 90px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08); }
+    .reel video { width: 100%; height: 100%; object-fit: cover; }
+    .reel .tag { position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(10,12,16,.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+    .reel .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0 4px rgba(255,77,77,.2); }
+    .stamp { position: absolute; right: 16px; bottom: 22px; display: grid; place-items: center; width: 118px; height: 118px; border-radius: 50%; background: var(--bg); color: var(--ink); text-align: center; transform: rotate(-10deg); box-shadow: 0 16px 40px -16px rgba(0,0,0,.8); }
+    .stamp b { display: block; border: 2px solid currentColor; border-radius: 4px; padding: 1px 8px; font-size: 19px; font-weight: 600; letter-spacing: .1em; }
+    .stamp span { display: block; margin-top: 6px; font-size: 10.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; line-height: 1.3; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 34px; border-top: 1px solid rgba(255,255,255,.14); }
+    .stats div { padding: 22px 16px 0 0; }
+    .stats b { display: block; font: 300 clamp(40px, 4.4vw, 56px)/1 var(--serif); letter-spacing: -.03em; }
+    .stats span { display: block; margin-top: 8px; font-size: 13.5px; color: rgba(255,255,255,.66); }
+    .then { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; margin-top: 34px; padding: 14px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+    .then img { width: 150px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; border-radius: 10px; }
+    .then b { display: block; font: 400 22px/1.2 var(--serif); letter-spacing: -.015em; }
+    .then p { margin-top: 8px; font-size: 14.5px; color: rgba(255,255,255,.7); }
+    .nyse-story .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .nyse-story .btn.plain { border: 1px solid rgba(255,255,255,.25); }
+
+    /* In the room: 3D carousel with a plain grid underneath */
+    .room .stage { position: relative; height: clamp(440px, 58vw, 640px); margin-top: 8px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .room .stage:active { cursor: grabbing; }
+    .room .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .room .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 760px; margin: 18px auto 0; }
+    .room .cap { min-height: 64px; }
+    .room .cap .k { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .room .cap h3 { margin-top: 6px; font: 400 clamp(22px, 2.4vw, 28px)/1.15 var(--serif); letter-spacing: -.02em; }
+    .room .nav-btns { display: flex; gap: 10px; flex: none; }
+    .room .nav-btns button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); transition: background .2s, color .2s, border-color .2s; }
+    .room .nav-btns button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .room .hint { text-align: center; margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .room .stage, .room .bar, .room .hint { display: none; }
+    .room.is3d .stage { display: block; } .room.is3d .bar { display: flex; } .room.is3d .hint { display: block; }
+    .room.is3d .grid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+    .room .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .room .grid figure { border-radius: 14px; overflow: hidden; background: var(--panel); }
+    .room .grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .room .grid figcaption { padding: 12px 14px 14px; font-size: 14px; }
+    .room .grid figcaption small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+
     /* Reveal */
     .rv { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
     .rv.in { opacity: 1; transform: none; }
@@ -260,6 +310,7 @@
     }
 
     @media (max-width: 1000px) {
+      .room .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ind, .media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .media .mcard:last-child { grid-column: 1 / -1; }
       .foot .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -274,7 +325,9 @@
       .hero-photo { height: 440px; min-height: 0; margin-top: 8px; }
       .hero-photo img { height: 100%; }
       .feature { margin-top: 36px; }
-      .work, .about .wrap, .process .wrap, .record .panel { grid-template-columns: 1fr; }
+      .work, .about .wrap, .process .wrap, .record .panel, .nyse-story .wrap { grid-template-columns: 1fr; }
+      .reel { max-width: 420px; width: 100%; margin: 0 auto; }
+      .stamp { right: 12px; }
       .stick { position: relative; top: 0; aspect-ratio: 4 / 3; }
       .step { min-height: 0; padding: 40px 0; }
       .record figure { min-height: 300px; }
@@ -291,6 +344,10 @@
       .rrow { grid-template-columns: 78px 1fr; }
       .rrow .go { display: none; }
       .rrow .d b { font-size: 40px; }
+      .then { grid-template-columns: 96px 1fr; gap: 16px; }
+      .then img { width: 96px; }
+      .stats span { font-size: 12.5px; }
+      .stamp { width: 96px; height: 96px; } .stamp b { font-size: 16px; } .stamp span { font-size: 9px; }
       .eyebrow::before, .eyebrow::after { width: 26px; }
       .hero .actions .btn { height: 46px; }
     }
@@ -304,6 +361,7 @@
       <nav aria-label="Main navigation">
         <ul>
           <li><a href="#about">About</a></li>
+          <li><a href="#nyse">NYSE</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#industries">Industries</a></li>
           <li><a href="#media">Media</a></li>
@@ -317,6 +375,7 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
+      <canvas class="net" id="net" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="hero-copy">
           <p class="eyebrow">Founder of YesSmile.AI &amp; GuaranTeeth</p>
@@ -396,6 +455,34 @@
       </div>
     </section>
 
+    <!-- NYSE STORY -->
+    <section class="nyse-story sec" id="nyse" aria-labelledby="nyse-title">
+      <div class="wrap">
+        <div class="reel rv">
+          <video src="assets/nyse-floor.mp4" poster="assets/nyse-floor.jpg" muted loop playsinline preload="none" aria-label="Behind the scenes at the NYSE MAC Desk before a New to The Street interview"></video>
+          <span class="tag">Behind the scenes · NYSE MAC Desk</span>
+          <div class="stamp" aria-hidden="true"><div><b>NYSE</b><span>Interviewed<br />3× on the floor</span></div></div>
+        </div>
+        <div class="rv" style="--d:.1s">
+          <p class="eyebrow">The New York Stock Exchange</p>
+          <h2 id="nyse-title">From a living room to the floor of the NYSE.</h2>
+          <p class="lead">Three interviews at the NYSE MAC Desk with New to The Street, on both companies. Two aired nationwide on Bloomberg Television.</p>
+          <div class="stats">
+            <div><b>03</b><span>Interviews on the floor</span></div>
+            <div><b>02</b><span>Aired on Bloomberg TV</span></div>
+            <div><b>02</b><span>Companies featured</span></div>
+          </div>
+          <div class="then">
+            <img src="assets/nyse-2021-2025.jpg" alt="Split image: Nicholas Biuso at home in May 2021, and on the NYSE floor in June 2025" width="1080" height="1350" loading="lazy" />
+            <div><b>May 2021 → June 2025</b><p>Four years from pitching an idea at home to talking GuaranTeeth on the floor of the New York Stock Exchange.</p></div>
+          </div>
+          <div class="actions">
+            <a class="btn light" href="#media">Watch the interviews <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ABOUT -->
     <section class="about sec" id="about" aria-labelledby="about-title">
       <div class="wrap">
@@ -412,6 +499,35 @@
             <div><dt>Oral care</dt><dd>GuaranTeeth</dd></div>
             <div><dt>From</dt><dd>Rochester, NY</dd></div>
           </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- IN THE ROOM -->
+    <section class="room sec" id="room" aria-labelledby="room-title">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 id="room-title">In the room with the people who build</h2>
+          <p>Dentists, operators, founders and partners. Trust gets built in person.</p>
+        </div>
+        <div class="stage" id="room-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos: drag or use the arrow keys"></div>
+        <div class="bar">
+          <div class="cap" aria-live="polite"><p class="k" id="room-k"></p><h3 id="room-t"></h3></div>
+          <div class="nav-btns">
+            <button type="button" id="room-prev" aria-label="Previous photo"><svg class="i" viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+            <button type="button" id="room-next" aria-label="Next photo"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          </div>
+        </div>
+        <p class="hint">Drag to explore</p>
+        <div class="grid">
+          <figure data-k="New York" data-t="Building relationships, one handshake at a time"><img src="assets/handshake-nyc.jpg" alt="Nicholas Biuso shaking hands with a guest in a New York high-rise lounge" loading="lazy" /><figcaption><small>New York</small>Building relationships, one handshake at a time</figcaption></figure>
+          <figure data-k="Teeth By · Powered by GuaranTeeth" data-t="Custom-branded dental products for practices"><img src="assets/booth-teeth-by.jpg" alt="Nicholas Biuso at the Teeth By booth, powered by GuaranTeeth" loading="lazy" /><figcaption><small>Teeth By · Powered by GuaranTeeth</small>Custom-branded dental products for practices</figcaption></figure>
+          <figure data-k="Hyatt Regency" data-t="Launching Teeth By on stage"><img src="assets/stage-handshake.jpg" alt="Nicholas Biuso shaking hands on stage at the Hyatt Regency" loading="lazy" /><figcaption><small>Hyatt Regency</small>Launching Teeth By on stage</figcaption></figure>
+          <figure data-k="Dental partners" data-t="At the New York Center for Cosmetic Dentistry"><img src="assets/nyccd-visit.jpg" alt="Nicholas Biuso with a dentist at the New York Center for Cosmetic Dentistry" loading="lazy" /><figcaption><small>Dental partners</small>At the New York Center for Cosmetic Dentistry</figcaption></figure>
+          <figure data-k="Working sessions" data-t="Walking a business owner through the system"><img src="assets/client-session.jpg" alt="Nicholas Biuso in a one-on-one working session with a laptop" loading="lazy" /><figcaption><small>Working sessions</small>Walking a business owner through the system</figcaption></figure>
+          <figure data-k="DarkCon" data-t="Trust in service, leadership in practice"><img src="assets/darkcon-gala.jpg" alt="Nicholas Biuso with a guest at the DarkCon gala" loading="lazy" /><figcaption><small>DarkCon</small>Trust in service, leadership in practice</figcaption></figure>
+          <figure data-k="GuaranTeeth" data-t="Representing the brand on the road"><img src="assets/guaranteeth-event.jpg" alt="Nicholas Biuso in a GuaranTeeth polo with a guest at an event" loading="lazy" /><figcaption><small>GuaranTeeth</small>Representing the brand on the road</figcaption></figure>
+          <figure data-k="New York City" data-t="Presenting the 100-Point AI System"><img src="assets/presenting-nyc.jpg" alt="Nicholas Biuso presenting the 100-Point AI System in New York City" loading="lazy" /><figcaption><small>New York City</small>Presenting the 100-Point AI System</figcaption></figure>
         </div>
       </div>
     </section>
@@ -658,6 +774,7 @@
             <ul>
               <li><a href="#top">Home</a></li>
               <li><a href="#about">About</a></li>
+              <li><a href="#nyse">NYSE</a></li>
               <li><a href="#work">Work</a></li>
               <li><a href="#industries">Industries</a></li>
               <li><a href="#media">Media</a></li>
@@ -744,6 +861,158 @@
           b.replaceWith(d);
         });
       });
+    })();
+  </script>
+
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function gl() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+    if (!gl()) throw new Error('no webgl');
+
+    // Pause a render loop while its element is off screen
+    function visible(el, cb) {
+      new IntersectionObserver(function (es) { cb(es[0].isIntersecting); }).observe(el);
+    }
+
+    // ---- NYSE reel: play only while on screen ----
+    var reel = document.querySelector('.reel video');
+    if (reel && !reduce) visible(reel, function (on) { if (on) { reel.preload = 'auto'; reel.play().catch(function () {}); } else reel.pause(); });
+
+    // ---- Hero: a slow-turning network of connections ----
+    (function () {
+      var canvas = document.getElementById('net'), hero = canvas.parentElement;
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+      var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, .1, 100);
+      camera.position.set(0, 0, 9);
+      var group = new THREE.Group(); scene.add(group);
+
+      var N = innerWidth < 700 ? 90 : 160, pts = [], i, j;
+      for (i = 0; i < N; i++) {
+        var u = Math.random(), v = Math.random(), th = 2 * Math.PI * u, ph = Math.acos(2 * v - 1), r = 3.2 + Math.random() * 1.6;
+        pts.push(new THREE.Vector3(r * Math.sin(ph) * Math.cos(th) * 1.35, r * Math.sin(ph) * Math.sin(th) * .85, r * Math.cos(ph)));
+      }
+      var pg = new THREE.BufferGeometry().setFromPoints(pts);
+      var dot = document.createElement('canvas'); dot.width = dot.height = 64;
+      var dc = dot.getContext('2d'), gr = dc.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      dc.fillStyle = gr; dc.fillRect(0, 0, 64, 64);
+      group.add(new THREE.Points(pg, new THREE.PointsMaterial({ size: .13, map: new THREE.CanvasTexture(dot), transparent: true, depthWrite: false, opacity: .85 })));
+
+      var seg = [];
+      for (i = 0; i < N; i++) {
+        var near = [];
+        for (j = 0; j < N; j++) if (i !== j) near.push([pts[i].distanceToSquared(pts[j]), j]);
+        near.sort(function (a, b) { return a[0] - b[0]; });
+        for (j = 0; j < 2; j++) if (near[j][1] > i || Math.random() < .5) seg.push(pts[i], pts[near[j][1]]);
+      }
+      group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .16, depthWrite: false })));
+
+      var mx = 0, my = 0, run = true;
+      hero.addEventListener('pointermove', function (e) { var b = hero.getBoundingClientRect(); mx = (e.clientX - b.left) / b.width - .5; my = (e.clientY - b.top) / b.height - .5; });
+      function size() {
+        var w = hero.clientWidth, h = hero.clientHeight;
+        renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+        group.position.x = w > 820 ? 2.6 : 0; group.position.y = w > 820 ? 0 : -1.4;
+      }
+      addEventListener('resize', size); size();
+      function frame(t) {
+        group.rotation.y = t * .00004 + mx * .5; group.rotation.x = my * .3 + Math.sin(t * .00007) * .08;
+        renderer.render(scene, camera);
+        if (run && !reduce) requestAnimationFrame(frame);
+      }
+      visible(hero, function (on) { var was = run; run = on; if (on && !was && !reduce) requestAnimationFrame(frame); });
+      requestAnimationFrame(function (t) { frame(t); canvas.classList.add('on'); });
+    })();
+
+    // ---- In the room: photos on a turning ring ----
+    (function () {
+      var section = document.getElementById('room'), stage = document.getElementById('room-stage');
+      var figs = Array.prototype.slice.call(section.querySelectorAll('.grid figure'));
+      var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      stage.appendChild(renderer.domElement);
+      section.classList.add('is3d');
+
+      var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+      var ring = new THREE.Group(); scene.add(ring);
+      var n = figs.length, step = Math.PI * 2 / n, R = 4.1, W = 1.95, H = 2.5;
+      var loader = new THREE.TextureLoader();
+
+      var vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }';
+      var fs = [
+        'uniform sampler2D map; uniform vec2 scale; uniform vec2 offset; uniform float sat; uniform float fade; uniform float ready; uniform vec2 size; varying vec2 vUv;',
+        'float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q,0.0)) + min(max(q.x,q.y),0.0) - r; }',
+        'void main(){',
+        '  vec2 p = (vUv - .5) * size; float d = box(p, size * .5, .09); if (d > 0.0) discard;',
+        '  vec3 c = mix(vec3(.88,.86,.82), texture2D(map, vUv * scale + offset).rgb, ready);',
+        '  float g = dot(c, vec3(.299,.587,.114)); c = mix(vec3(g), c, sat);',
+        '  gl_FragColor = vec4(c * fade, 1.0);',
+        '  #include <colorspace_fragment>',
+        '}'].join('\n');
+
+      var cards = figs.map(function (f, i) {
+        var u = { map: { value: null }, scale: { value: new THREE.Vector2(1, 1) }, offset: { value: new THREE.Vector2(0, 0) }, sat: { value: 0 }, fade: { value: 1 }, ready: { value: 0 }, size: { value: new THREE.Vector2(W, H) } };
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.ShaderMaterial({ uniforms: u, vertexShader: vs, fragmentShader: fs, side: THREE.DoubleSide }));
+        var a = i * step; m.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); m.rotation.y = a; ring.add(m);
+        var img = f.querySelector('img');
+        loader.load(img.getAttribute('src'), function (tx) {
+          tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+          var ia = tx.image.width / tx.image.height, ca = W / H;
+          if (ia > ca) { u.scale.value.set(ca / ia, 1); u.offset.value.set((1 - ca / ia) / 2, 0); }
+          else { u.scale.value.set(1, ia / ca); u.offset.value.set(0, (1 - ia / ca) * (+(figs[i].dataset.y || .5))); }
+          u.map.value = tx; u.ready.value = 1; kick();
+        });
+        return u;
+      });
+
+      var rot = 0, target = 0, dragging = false, lastX = 0, vel = 0, idle = 0, run = false, current = -1;
+      var capK = document.getElementById('room-k'), capT = document.getElementById('room-t');
+      function idx() { return ((Math.round(-target / step) % n) + n) % n; }
+      function caption() {
+        var i = idx(); if (i === current) return; current = i;
+        capK.textContent = (i + 1 < 10 ? '0' : '') + (i + 1) + ' / ' + (n < 10 ? '0' : '') + n + ' · ' + figs[i].dataset.k;
+        capT.textContent = figs[i].dataset.t;
+      }
+      function go(d) { target = Math.round(target / step) * step - d * step; idle = 0; kick(); }
+      document.getElementById('room-prev').addEventListener('click', function () { go(-1); });
+      document.getElementById('room-next').addEventListener('click', function () { go(1); });
+      stage.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } });
+      stage.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; vel = 0; stage.setPointerCapture(e.pointerId); kick(); });
+      stage.addEventListener('pointermove', function (e) { if (!dragging) return; var dx = (e.clientX - lastX) / stage.clientWidth * 3.2; lastX = e.clientX; target += dx; vel = dx; idle = 0; });
+      function up() { if (!dragging) return; dragging = false; target = Math.round((target + vel * 6) / step) * step; }
+      stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+
+      function size() {
+        var w = stage.clientWidth, h = stage.clientHeight;
+        renderer.setSize(w, h, false); camera.aspect = w / h;
+        camera.position.set(0, .35, R + (w < 600 ? 6.4 : 5.6)); camera.lookAt(0, 0, R * .55);
+        camera.updateProjectionMatrix(); kick();
+      }
+      addEventListener('resize', size);
+
+      var last = 0;
+      function frame(t) {
+        var dt = Math.min(64, t - (last || t)); last = t;
+        if (!dragging && !reduce) { idle += dt; if (idle > 4200) { go(1); } }
+        rot += (target - rot) * (dragging ? .35 : .075);
+        ring.rotation.y = rot;
+        cards.forEach(function (u, i) {
+          var a = Math.atan2(Math.sin(i * step + rot), Math.cos(i * step + rot)), f = Math.max(0, 1 - Math.abs(a) / (step * .9));
+          u.sat.value = f; u.fade.value = .72 + .28 * Math.max(0, Math.cos(a));
+        });
+        caption();
+        renderer.render(scene, camera);
+        if (run) requestAnimationFrame(frame); else last = 0;
+      }
+      function kick() { if (!run && onscreen) { run = true; requestAnimationFrame(frame); } }
+      var onscreen = false;
+      visible(stage, function (on) { onscreen = on; if (on) kick(); else run = false; });
+      size(); caption();
     })();
   </script>
 </body>
