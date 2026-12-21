@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#121418" />
+  <title>Book Nicholas Biuso — Keynote Speaker on AI, Sales Systems &amp; Building</title>
+  <meta name="description" content="Book Nicholas Biuso for keynotes, workshops and virtual events. Founder of YesSmile.AI, GuaranTeeth and Altora, interviewed three times on the NYSE floor, and a speaker to 300+ dentists at DarkCon." />
+  <meta property="og:title" content="Book Nicholas Biuso to speak" />
+  <meta property="og:description" content="Practical AI and sales systems, from someone who builds them. Keynotes, workshops and virtual sessions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nickbiuso.com/speaking.html" />
+  <meta property="og:image" content="https://nickbiuso.com/assets/stage-hyatt-regency.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f6f1; --panel: #efece5; --card: #ffffff; --ink: #202226; --muted: #666a70; --faint: #b9b7b1; --line: #e3dfd6;
+      --accent: #1f3f77; --accent-deep: #172f5a; --night: #121418;
+      --serif: "Spectral", Georgia, "Times New Roman", serif;
+      --sans: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --wrap: 1250px; --pad: clamp(20px, 5vw, 48px); --r: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .dark :focus-visible { outline-color: #fff; }
+    ::selection { background: var(--accent); color: #fff; }
+    .wrap { width: min(100% - 2 * var(--pad), var(--wrap)); margin-inline: auto; }
+    .skip { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; }
+    .skip:focus { top: 16px; }
+    svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, currentColor); opacity: .7; }
+    .eyebrow::after { transform: scaleX(-1); }
+    .dark .eyebrow { color: #9fb6e0; }
+
+    .btn { display: inline-flex; align-items: center; gap: 14px; height: 48px; padding: 0 6px 0 24px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 500; transition: background .25s; white-space: nowrap; }
+    .btn .dot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--ink); transition: transform .3s; }
+    .btn:hover { background: var(--accent-deep); }
+    .btn:hover .dot { transform: rotate(45deg); }
+    .btn.light { background: #fff; color: var(--ink); }
+    .btn.light .dot { background: var(--ink); color: #fff; }
+    .btn.light:hover { background: #f1efe9; }
+    .btn.ghost { padding: 0 24px; background: transparent; border: 1px solid rgba(255,255,255,.28); }
+    .btn.ghost:hover { background: rgba(255,255,255,.08); }
+    .chip { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 18px; border-radius: 999px; background: var(--panel); font-size: 13.5px; font-weight: 500; transition: background .2s, color .2s; }
+    a.chip:hover { background: var(--accent); color: #fff; }
+
+    /* Nav */
+    .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; color: #fff; transition: background .3s, color .3s, box-shadow .3s; }
+    .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; }
+    .nav ul { display: flex; gap: 26px; font-size: 15px; }
+    .nav ul a { opacity: .92; transition: opacity .2s; }
+    .nav ul a:hover { opacity: .6; }
+    .mark { font-family: var(--serif); font-size: 25px; letter-spacing: -.03em; line-height: 1; }
+    .mark span { opacity: .55; }
+    .nav .cta { justify-self: end; display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 14.5px; font-weight: 500; transition: background .25s, color .25s; }
+    .nav.solid { background: rgba(248, 246, 241, .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+    .nav.solid .cta { background: var(--accent); color: #fff; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; background: var(--night); color: #fff; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 72px); align-items: center; min-height: min(860px, 100svh); padding: 130px 0 70px; }
+    .hero h1 { margin-top: 18px; font: 400 clamp(44px, 6.2vw, 84px)/1.02 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+    .hero .lede { margin-top: 24px; max-width: 520px; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; color: rgba(255,255,255,.78); }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); font-size: 14px; color: rgba(255,255,255,.7); }
+    .hero .facts b { color: #fff; font-weight: 500; }
+    .hero figure { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; background: #000; box-shadow: 0 40px 90px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08); }
+    .hero figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+    .hero figcaption { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(10,12,16,.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+
+    /* Sections */
+    .sec { padding: clamp(72px, 9vw, 120px) 0; }
+    .head { text-align: center; max-width: 720px; margin: 0 auto clamp(36px, 5vw, 56px); }
+    .head h2 { margin-top: 14px; font: 400 clamp(34px, 4.2vw, 54px)/1.06 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
+    .head p { margin: 16px auto 0; max-width: 520px; color: var(--muted); font-size: 16.5px; text-wrap: balance; }
+
+    /* Stages */
+    .stages { border-bottom: 1px solid var(--line); }
+    .stages ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .stages li { padding: 28px 20px 28px 0; border-right: 1px solid var(--line); margin-right: 20px; }
+    .stages li:last-child { border-right: 0; margin-right: 0; }
+    .stages b { display: block; font: 300 clamp(34px, 3.4vw, 46px)/1 var(--serif); letter-spacing: -.03em; }
+    .stages span { display: block; margin-top: 8px; font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+
+    /* Talks */
+    .talks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .talk { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+    .talk figure { aspect-ratio: 16 / 10; background: var(--panel); overflow: hidden; }
+    .talk figure img { width: 100%; height: 100%; object-fit: cover; }
+    .talk .body { display: flex; flex-direction: column; flex: 1; padding: 24px 26px 26px; }
+    .talk .k { font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .talk h3 { margin-top: 8px; font: 400 clamp(25px, 2.4vw, 31px)/1.12 var(--serif); letter-spacing: -.025em; }
+    .talk p.sum { margin-top: 10px; color: var(--muted); font-size: 15px; }
+    .talk h4 { margin: 20px 0 10px; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+    .talk ul.take li { position: relative; padding-left: 22px; margin-bottom: 8px; font-size: 14.5px; color: #4d5157; }
+    .talk ul.take li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 10px; height: 1px; background: var(--accent); }
+    .talk .for { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+    .talk .for b { color: var(--ink); font-weight: 500; }
+
+    /* Watch */
+    .watch { background: var(--night); color: #fff; }
+    .watch .head p { color: rgba(255,255,255,.7); }
+    .vids { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+    .vcard { display: flex; flex-direction: column; border-radius: var(--r); overflow: hidden; background: #1b1e24; border: 1px solid rgba(255,255,255,.08); }
+    .vcard .frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; background: #000; overflow: hidden; }
+    .vcard.tall .frame { aspect-ratio: auto; flex: 1; min-height: 300px; }
+    .vcard .frame img, .vcard .frame video { width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; }
+    .vcard .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.94); color: var(--accent); transition: transform .3s; }
+    .play svg { width: 18px; height: 18px; fill: currentColor; margin-left: 3px; }
+    .frame:hover .play { transform: scale(1.08); }
+    .vcard .body { padding: 18px 20px 20px; }
+    .vcard .k { font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #9fb6e0; }
+    .vcard h3 { margin-top: 6px; font: 400 21px/1.2 var(--serif); letter-spacing: -.015em; }
+
+    /* Why */
+    .why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .why li { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; }
+    .why b { display: block; font: 300 40px/1 var(--serif); color: var(--accent); }
+    .why h3 { margin-top: 16px; font: 400 23px/1.15 var(--serif); letter-spacing: -.02em; }
+    .why p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+
+    /* Formats + audiences */
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+    .box { background: var(--panel); border-radius: var(--r); padding: clamp(24px, 3vw, 36px); }
+    .box h3 { font: 400 28px/1.1 var(--serif); letter-spacing: -.02em; }
+    .rowlist { margin-top: 18px; }
+    .rowlist li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid #dcd8ce; font-size: 15px; }
+    .rowlist li b { font-weight: 500; }
+    .rowlist li span { color: #4d5157; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .tags li { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14.5px; }
+
+    /* Inquiry */
+    .inquire { background: var(--accent-deep); color: #fff; }
+    .inquire .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+    .inquire h2 { margin-top: 14px; font: 400 clamp(36px, 4.4vw, 56px)/1.04 var(--serif); letter-spacing: -.03em; }
+    .inquire .side p { margin-top: 18px; color: rgba(255,255,255,.76); max-width: 420px; }
+    .inquire .side ul { margin-top: 28px; }
+    .inquire .side li { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.14); font-size: 15px; color: rgba(255,255,255,.86); }
+    .inquire .side li svg { flex: none; translate: 0 3px; }
+    .inquire .side .mailto { display: inline-block; margin-top: 26px; text-decoration: underline; text-underline-offset: 4px; }
+    form.card { background: var(--card); color: var(--ink); border-radius: 22px; padding: clamp(22px, 3vw, 36px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+    form.card .full { grid-column: 1 / -1; }
+    label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 500; }
+    label small { font-weight: 400; color: var(--muted); }
+    input, select, textarea { width: 100%; font: 400 15.5px/1.4 var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; transition: border-color .2s, box-shadow .2s; }
+    textarea { min-height: 110px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31,63,119,.15); }
+    form.card .btn { justify-self: start; }
+    form.card .note { font-size: 13px; color: var(--muted); align-self: center; }
+    .sent { display: none; grid-column: 1 / -1; padding: 14px 16px; border-radius: 10px; background: #eaf1e8; color: #234423; font-size: 14.5px; }
+    .sent.on { display: block; }
+
+    /* List signup */
+    .list { text-align: center; }
+    .list .box { max-width: 860px; margin: 0 auto; padding: clamp(32px, 5vw, 56px); }
+    .list h2 { margin-top: 14px; font: 400 clamp(30px, 3.6vw, 44px)/1.1 var(--serif); letter-spacing: -.025em; }
+    .list p { margin: 14px auto 0; max-width: 520px; color: var(--muted); }
+    .list form { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
+    .list input { max-width: 220px; background: var(--card); height: 48px; border-radius: 999px; padding: 0 18px; }
+    .list input[type=email] { max-width: 280px; }
+    .list .sent { max-width: 520px; margin: 16px auto 0; text-align: left; }
+
+    /* FAQ */
+    .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq details { background: var(--panel); border-radius: 12px; }
+    .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 24px; font-size: 16.5px; font-weight: 500; cursor: pointer; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary svg { flex: none; width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.5; fill: none; transition: transform .3s; }
+    .faq details[open] summary svg { transform: rotate(45deg); }
+    .faq details p { padding: 0 24px 24px; color: #4d5157; max-width: 640px; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 36px; font-size: 14.5px; color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+    footer a:hover { color: var(--ink); }
+
+    .rv { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .rv.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .rv { opacity: 1; transform: none; transition: none; } * { transition-duration: .01ms !important; } }
+
+    @media (max-width: 1000px) {
+      .talks, .why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .talks .talk:last-child { grid-column: 1 / -1; }
+      .stages ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stages li:nth-child(3) { border-right: 0; margin-right: 0; }
+      .vids { grid-template-columns: 1fr 1fr; }
+      .vcard.tall { grid-row: span 2; }
+    }
+    @media (max-width: 820px) {
+      .nav .wrap { grid-template-columns: auto 1fr; height: 64px; }
+      .nav nav { display: none; }
+      .hero .wrap, .split, .inquire .wrap { grid-template-columns: 1fr; }
+      .hero .wrap { min-height: 0; padding: 110px 0 56px; }
+      .hero figure { aspect-ratio: 4 / 3.4; }
+    }
+    @media (max-width: 600px) {
+      .talks, .why, .vids { grid-template-columns: 1fr; }
+      .vcard.tall { grid-row: auto; } .vcard.tall .frame { min-height: 0; aspect-ratio: 9 / 12; }
+      .stages ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stages li { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); }
+      form.card { grid-template-columns: 1fr; }
+      .rowlist li { grid-template-columns: 1fr; gap: 4px; }
+      .eyebrow::before, .eyebrow::after { width: 26px; }
+      .list input, .list input[type=email] { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#talks">Talks</a></li>
+          <li><a href="#watch">Watch</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="mark" href="index.html" aria-label="Nicholas Biuso, home">N<span>/</span>B</a>
+      <a class="cta" href="#inquire">Check Availability</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero dark" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Keynotes · Workshops · Virtual</p>
+          <h1 id="hero-title">Practical AI and sales systems, from someone who builds them.</h1>
+          <p class="lede">Nicholas Biuso is the founder of YesSmile.AI, GuaranTeeth and Altora. He gives audiences the systems he uses to run his own companies, and tools they can put to work the Monday after your event.</p>
+          <div class="actions">
+            <a class="btn light" href="#inquire">Check Availability <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+            <a class="btn ghost" href="assets/nicholas-biuso-speaker-one-sheet.pdf" download>Download One-Sheet</a>
+          </div>
+          <p class="facts"><span><b>3×</b> interviewed on the NYSE floor</span><span><b>300+</b> dentists at DarkCon</span><span><b>3</b> companies founded</span></p>
+        </div>
+        <figure><img src="assets/stage-hyatt-regency.jpg" alt="Nicholas Biuso speaking from the podium at the Hyatt Regency" width="1050" height="1400" fetchpriority="high" /><figcaption>On stage · Hyatt Regency</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- STAGES -->
+    <section class="stages" aria-label="Where Nicholas has spoken and appeared">
+      <div class="wrap">
+        <ul>
+          <li class="rv"><b>300+</b><span>Dentists at the DarkCon dental conference, Dallas</span></li>
+          <li class="rv" style="--d:.05s"><b>03</b><span>Interviews on the floor of the New York Stock Exchange</span></li>
+          <li class="rv" style="--d:.1s"><b>02</b><span>Segments aired nationwide on Bloomberg Television</span></li>
+          <li class="rv" style="--d:.15s"><b>Hyatt</b><span>Launched Teeth By on stage at the Hyatt Regency</span></li>
+          <li class="rv" style="--d:.2s"><b>NYC</b><span>Presented the 100-Point AI System in New York City</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TALKS -->
+    <section class="sec" id="talks" aria-labelledby="talks-title">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Signature talks</p>
+          <h2 id="talks-title">Three talks, each tailored to your audience</h2>
+          <p>Every session starts with a call about your event and your people, so the examples, numbers and takeaways fit the room.</p>
+        </div>
+        <div class="talks">
+          <article class="talk rv">
+            <figure><img src="assets/presenting-nyc.jpg" alt="Nicholas Biuso presenting the 100-Point AI System" width="1400" height="1050" loading="lazy" style="object-position:50% 40%" /></figure>
+            <div class="body">
+              <p class="k">Business · AI</p>
+              <h3>The 100-Point AI System</h3>
+              <p class="sum">A working map for putting AI into every workflow of a business, from the phones to the pipeline, without adding another screen nobody uses.</p>
+              <h4>Your audience leaves with</h4>
+              <ul class="take">
+                <li>A clear picture of where AI removes real work: voice agents, scheduling, operations, supply chain and revenue</li>
+                <li>A simple way to score their own business and pick the first three changes</li>
+                <li>Examples from companies Nicholas runs, not theory</li>
+              </ul>
+              <p class="for"><b>Best for:</b> business owners, sales kickoffs, leadership retreats, chambers and associations</p>
+            </div>
+          </article>
+          <article class="talk rv" style="--d:.08s">
+            <figure><img src="assets/booth-teeth-by.jpg" alt="Nicholas Biuso at the Teeth By booth, powered by GuaranTeeth" width="1400" height="1050" loading="lazy" style="object-position:50% 35%" /></figure>
+            <div class="body">
+              <p class="k">Dental · Growth</p>
+              <h3>Case Acceptance in the AI Era</h3>
+              <p class="sum">How modern practices turn more consults into accepted treatment, with better presentations, faster answers and follow-up that never forgets.</p>
+              <h4>Your audience leaves with</h4>
+              <ul class="take">
+                <li>Why diagnosed treatment goes unscheduled, and how to bring it back</li>
+                <li>What patients need to hear, and see, before they say yes</li>
+                <li>Where AI helps the front desk and where people still win</li>
+              </ul>
+              <p class="for"><b>Best for:</b> dental conferences, study groups, DSOs and practice teams</p>
+            </div>
+          </article>
+          <article class="talk rv" style="--d:.16s">
+            <figure><img src="assets/nyse-2021-2025.jpg" alt="Nicholas Biuso at home in May 2021 and on the NYSE floor in June 2025" width="1080" height="1350" loading="lazy" style="object-position:50% 30%" /></figure>
+            <div class="body">
+              <p class="k">Story · Perseverance</p>
+              <h3>From a Living Room to the NYSE</h3>
+              <p class="sum">Four years from pitching an idea at home to the floor of the New York Stock Exchange: vision, faith, discipline and building when nobody is watching yet.</p>
+              <h4>Your audience leaves with</h4>
+              <ul class="take">
+                <li>How to turn a vision into a plan you work every day</li>
+                <li>What six years of building companies teaches about setbacks</li>
+                <li>A challenge to start before they feel ready</li>
+              </ul>
+              <p class="for"><b>Best for:</b> entrepreneurs, young professionals, schools, faith and community events</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATCH -->
+    <section class="watch sec dark" id="watch" aria-labelledby="watch-title">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Watch Nicholas</p>
+          <h2 id="watch-title">On air and on the floor</h2>
+          <p>Interviews from the NYSE MAC Desk with New to The Street, aired on Bloomberg Television.</p>
+        </div>
+        <div class="vids">
+          <article class="vcard tall rv">
+            <div class="frame"><video src="assets/nyse-floor.mp4" poster="assets/nyse-floor.jpg" muted loop playsinline preload="none" aria-label="Behind the scenes at the NYSE MAC Desk"></video></div>
+            <div class="body"><p class="k">Behind the scenes</p><h3>NYSE MAC Desk</h3></div>
+          </article>
+          <article class="vcard rv" style="--d:.08s">
+            <button class="frame" type="button" data-video="5iaQmEP-f6w" data-start="148" aria-label="Play: Yes Smile AI Is Transforming Dentistry">
+              <img src="assets/video-yessmile.jpg" alt="" width="1280" height="720" loading="lazy" />
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span>
+            </button>
+            <div class="body"><p class="k">Interview · YesSmile.AI</p><h3>Yes Smile AI Is Transforming Dentistry</h3></div>
+          </article>
+          <article class="vcard rv" style="--d:.16s">
+            <button class="frame" type="button" data-video="eargZOC2HmI" aria-label="Play: AI-Enhanced Smile Design and Dental Wellness">
+              <img src="assets/video-guaranteeth.jpg" alt="" width="1280" height="720" loading="lazy" />
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span>
+            </button>
+            <div class="body"><p class="k">Interview · GuaranTeeth</p><h3>AI-Enhanced Smile Design &amp; Dental Wellness</h3></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="sec" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Why book Nicholas</p>
+          <h2 id="why-title">Inspiration your audience can actually use</h2>
+        </div>
+        <ol class="why">
+          <li class="rv"><b>01</b><h3>An operator, not a theorist</h3><p>He runs a software company, a consumer brand and a studio. Every idea on stage is one he uses himself.</p></li>
+          <li class="rv" style="--d:.06s"><b>02</b><h3>Tools for Monday morning</h3><p>Audiences leave with frameworks and next steps, not just a feeling.</p></li>
+          <li class="rv" style="--d:.12s"><b>03</b><h3>Built around your event</h3><p>A prep call with your team shapes the examples, the language and the takeaways.</p></li>
+          <li class="rv" style="--d:.18s"><b>04</b><h3>Credibility in the room</h3><p>Interviewed on the NYSE floor and aired on Bloomberg Television, with a story that connects with any audience.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FORMATS + AUDIENCES -->
+    <section class="sec" style="padding-top:0" aria-label="Formats and audiences">
+      <div class="wrap split">
+        <div class="box rv">
+          <h3>Formats</h3>
+          <ul class="rowlist">
+            <li><b>Keynote</b><span>30–60 minutes, with optional Q&amp;A</span></li>
+            <li><b>Workshop</b><span>Half-day, hands-on, with your team's own numbers</span></li>
+            <li><b>Breakout</b><span>45–60 minutes for a focused track</span></li>
+            <li><b>Virtual</b><span>Live online keynote or workshop</span></li>
+            <li><b>Fireside / panel</b><span>Moderated conversation or panel guest</span></li>
+          </ul>
+        </div>
+        <div class="box rv" style="--d:.08s">
+          <h3>Who books Nicholas</h3>
+          <ul class="tags">
+            <li>Dental conferences</li><li>Study groups &amp; DSOs</li><li>Sales kickoffs</li><li>Leadership retreats</li><li>Founder &amp; startup events</li><li>Industry associations</li><li>Chambers of commerce</li><li>Universities &amp; schools</li><li>Faith &amp; community events</li><li>Podcasts &amp; media</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INQUIRY -->
+    <section class="inquire sec dark" id="inquire" aria-labelledby="inquire-title">
+      <div class="wrap">
+        <div class="side rv">
+          <p class="eyebrow">Booking</p>
+          <h2 id="inquire-title">Check availability</h2>
+          <p>Tell us about your event. You'll hear back within two business days with availability and next steps.</p>
+          <ul>
+            <li><svg class="i" viewBox="0 0 16 16"><path d="m3 8.5 3 3 7-7"/></svg>A prep call to tailor the talk to your audience</li>
+            <li><svg class="i" viewBox="0 0 16 16"><path d="m3 8.5 3 3 7-7"/></svg>Speaker one-sheet, bio and intro provided</li>
+            <li><svg class="i" viewBox="0 0 16 16"><path d="m3 8.5 3 3 7-7"/></svg>In person or virtual</li>
+          </ul>
+          <a class="mailto" href="mailto:nick@altora.studio?subject=Speaking%20inquiry">Or email nick@altora.studio</a>
+        </div>
+        <form class="card rv" id="book" style="--d:.08s" novalidate>
+          <label>Your name<input name="name" autocomplete="name" required /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Organization<input name="org" autocomplete="organization" /></label>
+          <label>Event name<input name="event" /></label>
+          <label>Event date<input name="date" type="date" /></label>
+          <label>Location <small>(city, or virtual)</small><input name="location" /></label>
+          <label>Audience size
+            <select name="size"><option value="">Select</option><option>Under 50</option><option>50–200</option><option>200–500</option><option>500–1,000</option><option>1,000+</option></select>
+          </label>
+          <label>Format
+            <select name="format"><option value="">Select</option><option>Keynote</option><option>Workshop</option><option>Breakout</option><option>Virtual</option><option>Fireside / panel</option><option>Podcast / media</option></select>
+          </label>
+          <label>Talk of interest
+            <select name="talk"><option value="">Select</option><option>The 100-Point AI System</option><option>Case Acceptance in the AI Era</option><option>From a Living Room to the NYSE</option><option>Custom / not sure</option></select>
+          </label>
+          <label>Budget range
+            <select name="budget"><option value="">Select</option><option>Under $5,000</option><option>$5,000–$10,000</option><option>$10,000–$25,000</option><option>$25,000+</option><option>Not sure yet</option></select>
+          </label>
+          <label class="full">Tell us about your audience and goals<textarea name="message"></textarea></label>
+          <button class="btn" type="submit">Send Inquiry <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></button>
+          <p class="note">Opens your email app with the details filled in.</p>
+          <p class="sent" id="book-sent" role="status">Your email app should now be open with the details filled in. Just press send. If nothing opened, email nick@altora.studio.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- LIST -->
+    <section class="list sec" id="list" aria-labelledby="list-title">
+      <div class="wrap">
+        <div class="box rv">
+          <p class="eyebrow">Operator Notes</p>
+          <h2 id="list-title">Get the ideas behind the talks</h2>
+          <p>Occasional notes on AI, sales systems and building companies, plus first word on new talks and events.</p>
+          <form id="join" data-endpoint="" novalidate>
+            <input name="first" placeholder="First name" autocomplete="given-name" aria-label="First name" />
+            <input name="email" type="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required />
+            <button class="btn" type="submit">Join <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></button>
+          </form>
+          <p class="sent" id="join-sent" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="head rv"><h2 id="faq-title">Questions from event planners</h2></div>
+        <div class="faq rv">
+          <details><summary>How far in advance should we book?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary><p>Two to three months ahead is ideal, especially for conference season. Shorter timelines are sometimes possible, so it's always worth asking.</p></details>
+          <details><summary>Can the talk be customized for our audience?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary><p>Yes. Every booking includes a prep call with your team. Nicholas tailors the examples, language and takeaways to your industry and goals.</p></details>
+          <details><summary>Does Nicholas speak virtually?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary><p>Yes. Keynotes and workshops can be delivered live online, with interaction and Q&amp;A.</p></details>
+          <details><summary>What does a booking cost?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary><p>Fees depend on the format, date, location and audience. Share your budget range in the form and you'll get a clear quote, including any travel.</p></details>
+          <details><summary>What do you need from us on the day?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary><p>A wireless microphone, a screen with HDMI for slides, and a confidence monitor if available. The full requirements are in the one-sheet.</p></details>
+          <details><summary>Is Nicholas available for podcasts and media?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary><p>Yes. Choose "Podcast / media" in the form, or email nick@altora.studio.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© <span id="yr">2026</span> Nicholas Biuso</p>
+      <p><a href="index.html">Home</a> · <a href="assets/nicholas-biuso-speaker-one-sheet.pdf" download>One-sheet</a> · <a href="mailto:nick@altora.studio">nick@altora.studio</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var EMAIL = 'nick@altora.studio';
+      var nav = document.getElementById('nav'), hero = document.querySelector('.hero');
+      function onScroll() { nav.classList.toggle('solid', window.scrollY > hero.offsetHeight - 80); }
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      var rv = document.querySelectorAll('.rv');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+        rv.forEach(function (el) { io.observe(el); });
+        var v = document.querySelector('.vcard video');
+        if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          new IntersectionObserver(function (es) { if (es[0].isIntersecting) { v.preload = 'auto'; v.play().catch(function () {}); } else v.pause(); }).observe(v);
+        }
+      } else rv.forEach(function (el) { el.classList.add('in'); });
+
+      // Click-to-play video: nothing loads from YouTube until asked
+      document.querySelectorAll('[data-video]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0' + (b.dataset.start ? '&start=' + b.dataset.start : '');
+          f.title = b.getAttribute('aria-label').replace(/^Play: /, '');
+          f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true;
+          var d = document.createElement('div'); d.className = 'frame'; d.appendChild(f); b.replaceWith(d);
+        });
+      });
+
+      function needEmail(form) {
+        var e = form.elements.email;
+        if (!e.value || !e.checkValidity()) { e.focus(); e.setCustomValidity('Please enter a valid email'); e.reportValidity(); e.setCustomValidity(''); return true; }
+        return false;
+      }
+
+      // Booking form: composes an email (no third-party form service needed)
+      var book = document.getElementById('book');
+      book.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var el = book.elements;
+        if (!el.name.value) { el.name.focus(); el.name.reportValidity(); return; }
+        if (needEmail(book)) return;
+        var rows = [['Name', 'name'], ['Email', 'email'], ['Organization', 'org'], ['Event', 'event'], ['Date', 'date'], ['Location', 'location'], ['Audience size', 'size'], ['Format', 'format'], ['Talk', 'talk'], ['Budget', 'budget']];
+        var body = rows.map(function (r) { return r[0] + ': ' + (el[r[1]].value || '-'); }).join('\n') + '\n\n' + (el.message.value || '');
+        var subject = 'Speaking inquiry' + (el.org.value ? ' — ' + el.org.value : '') + (el.date.value ? ' (' + el.date.value + ')' : '');
+        location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        document.getElementById('book-sent').classList.add('on');
+      });
+
+      // List signup: posts to an email-list provider when data-endpoint is set, else falls back to email
+      var join = document.getElementById('join'), joined = document.getElementById('join-sent');
+      join.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (needEmail(join)) return;
+        var url = join.dataset.endpoint, fd = new FormData(join);
+        if (url) {
+          fetch(url, { method: 'POST', body: fd, mode: 'no-cors' }).then(function () {
+            joined.textContent = "You're on the list. Check your inbox to confirm."; joined.classList.add('on'); join.reset();
+          }).catch(function () { joined.textContent = 'Something went wrong. Please email ' + EMAIL + '.'; joined.classList.add('on'); });
+        } else {
+          location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Add me to Operator Notes') + '&body=' + encodeURIComponent('Name: ' + (fd.get('first') || '') + '\nEmail: ' + fd.get('email'));
+          joined.textContent = 'Your email app should now be open. Press send and you\u2019re on the list.'; joined.classList.add('on');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
