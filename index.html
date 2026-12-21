@@ -1,499 +1,1080 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nicholas Biuso — Operations, Custom CRM &amp; Sales Systems</title>
-  <meta name="description" content="Nicholas Biuso helps businesses fix operational inefficiencies with custom CRM and sales systems that give teams accuracy, scale, and insight into every stage of every lead." />
-  <meta property="og:title" content="Nicholas Biuso — Custom CRM &amp; Sales Systems" />
-  <meta property="og:description" content="Consulting and custom software that turns operational chaos into a system. Proven across dental, real estate, medical supply, payments, and asset-based lending." />
-  <meta property="og:image" content="assets/nick-headshot.jpg" />
+  <meta name="theme-color" content="#7d7e80" />
+  <title>Nicholas Biuso — Founder, Operator &amp; Systems Builder</title>
+  <meta name="description" content="Nicholas Biuso is the founder of YesSmile.AI, GuaranTeeth and Altora. He builds software, CRMs and AI systems for dental, real estate, construction, restaurant, insurance, medical supply, payments and lending teams." />
+  <meta property="og:title" content="Nicholas Biuso — Founder, Operator &amp; Systems Builder" />
+  <meta property="og:description" content="Founder of YesSmile.AI and GuaranTeeth. Software and systems built around how a team actually works." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nickbiuso.com/" />
+  <meta property="og:image" content="https://nickbiuso.com/assets/nick-headshot.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-          },
-          colors: {
-            ink: { 950: '#060a14', 900: '#0b1220', 800: '#121b2e', 700: '#1c2740' },
-            accent: { 400: '#5eb3ff', 500: '#2f8fff', 600: '#1a6fe0' },
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet" />
   <style>
-    body { background: #060a14; }
-    .grid-bg {
-      background-image:
-        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+    :root {
+      --bg: #f8f6f1;
+      --panel: #efece5;
+      --card: #ffffff;
+      --ink: #202226;
+      --muted: #666a70;
+      --faint: #b9b7b1;
+      --line: #e3dfd6;
+      --accent: #1f3f77;
+      --accent-deep: #172f5a;
+      --hero: #7e7f80;
+      --serif: "Spectral", Georgia, "Times New Roman", serif;
+      --sans: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --wrap: 1250px;
+      --pad: clamp(20px, 5vw, 48px);
+      --r: 18px;
     }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .hero :focus-visible, .record :focus-visible { outline-color: #fff; }
+    ::selection { background: var(--accent); color: #fff; }
+    .wrap { width: min(100% - 2 * var(--pad), var(--wrap)); margin-inline: auto; }
+    .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; }
+    .skip { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; }
+    .skip:focus { top: 16px; }
+
+    /* Eyebrow with tapered rules */
+    .eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, currentColor); opacity: .7; }
+    .eyebrow::after { transform: scaleX(-1); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 14px; height: 48px; padding: 0 6px 0 24px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 500; transition: background .25s, transform .25s; white-space: nowrap; }
+    .btn .dot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--ink); transition: transform .3s; }
+    .btn:hover { background: var(--accent-deep); }
+    .btn:hover .dot { transform: rotate(45deg); }
+    .btn.light { background: #fff; color: var(--ink); }
+    .btn.light .dot { background: var(--ink); color: #fff; }
+    .btn.light:hover { background: #f1efe9; }
+    .btn.plain { padding: 0 24px; }
+    .chip { display: inline-flex; align-items: center; height: 34px; padding: 0 18px; border-radius: 999px; background: var(--panel); font-size: 13.5px; font-weight: 500; transition: background .2s, color .2s; }
+    a:hover > .chip, a.chip:hover, button.chip:hover { background: var(--accent); color: #fff; }
+    svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Nav */
+    .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; color: #fff; transition: background .3s, color .3s, box-shadow .3s; }
+    .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; }
+    .nav ul { display: flex; gap: 26px; font-size: 15px; }
+    .nav ul a { opacity: .92; transition: opacity .2s; }
+    .nav ul a:hover { opacity: .6; }
+    .mark { font-family: var(--serif); font-size: 25px; letter-spacing: -.03em; line-height: 1; }
+    .mark span { opacity: .55; }
+    .nav .cta { justify-self: end; display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 14.5px; font-weight: 500; transition: background .25s; }
+    .nav .cta:hover { background: var(--accent-deep); }
+    .nav.solid { background: rgba(248, 246, 241, .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; background: radial-gradient(60% 80% at 72% 45%, #858686, #7b7c7d 70%); color: #fff; }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); min-height: min(920px, 100svh); }
+    .hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 150px 0 60px; position: relative; z-index: 2; }
+    .hero .eyebrow { color: #fff; align-self: flex-start; }
+    .hero h1 { margin-top: 18px; font: 400 clamp(50px, 7.4vw, 100px)/1.02 var(--serif); letter-spacing: -.035em; }
+    .hero .lede { margin-top: 26px; max-width: 480px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; color: rgba(255,255,255,.92); }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .hero-photo { position: relative; align-self: end; height: 100%; min-height: 520px; }
+    .hero-photo img { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: min(100%, 860px); width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%, #000 80%, transparent), linear-gradient(180deg, transparent 0, #000 14%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 26%, #000 80%, transparent), linear-gradient(180deg, transparent 0, #000 14%); mask-composite: intersect; }
+    .feature { display: grid; grid-template-columns: 200px 1fr; margin-top: 70px; width: min(100%, 500px); background: var(--bg); color: var(--ink); border-radius: 14px; overflow: hidden; text-align: left; transition: transform .3s; }
+    .feature:hover { transform: translateY(-3px); }
+    .feature .thumb { position: relative; background: #111; }
+    .feature .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 32% 0; }
+    .feature .body { padding: 22px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .feature .tag { font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .feature .t { font-size: 17px; line-height: 1.3; font-weight: 500; }
+    .play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.94); color: var(--accent); transition: transform .3s; }
+    .play svg { width: 18px; height: 18px; fill: currentColor; margin-left: 3px; }
+    .feature .play { width: 42px; height: 42px; }
+
+    /* Section scaffolding */
+    section { position: relative; }
+    .sec { padding: clamp(72px, 9vw, 120px) 0; }
+    .head { text-align: center; max-width: 720px; margin: 0 auto clamp(36px, 5vw, 56px); }
+    .head::before { content: ""; display: block; width: 1px; height: clamp(70px, 10vw, 150px); margin: 0 auto 28px; background: linear-gradient(180deg, transparent, var(--accent)); opacity: .55; }
+    .head h2 { font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
+    .head p { margin: 16px auto 0; max-width: 480px; color: var(--muted); font-size: 16.5px; text-wrap: balance; }
+
+    /* Statement */
+    .statement { padding: clamp(80px, 10vw, 130px) 0 clamp(40px, 5vw, 60px); text-align: center; }
+    .statement h2 { margin: 22px auto 0; max-width: 800px; font: 300 clamp(30px, 3.8vw, 46px)/1.14 var(--serif); letter-spacing: -.02em; color: var(--faint); text-wrap: balance; }
+    .statement h2 span { color: var(--ink); transition: color .6s; }
+    .statement .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 36px; margin-top: 36px; }
+    .seen { display: flex; align-items: center; gap: 14px; text-align: left; font-size: 14px; color: var(--muted); line-height: 1.3; }
+    .seen b { display: block; font-weight: 500; color: var(--ink); }
+    .seen .nyse { border: 2px solid currentColor; border-radius: 4px; padding: 2px 8px; font-weight: 600; letter-spacing: .08em; color: var(--ink); font-size: 15px; }
+
+    /* Work cards */
+    .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-bottom: clamp(40px, 6vw, 80px); }
+    .wcard { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .wcard:hover { border-color: #cfcabd; transform: translateY(-3px); box-shadow: 0 18px 40px -28px rgba(20, 30, 50, .5); }
+    .wcard header { display: flex; align-items: center; gap: 18px; }
+    .num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; font-weight: 500; }
+    .wcard h3 { font: 400 clamp(24px, 2.6vw, 33px)/1.1 var(--serif); letter-spacing: -.025em; }
+    .wcard header .arrow { margin-left: auto; width: 26px; height: 26px; transition: transform .3s; }
+    .wcard:hover .arrow { transform: translateX(5px); }
+    .wcard .kind { margin: 4px 0 0 58px; font-size: 13px; color: var(--muted); }
+    .wcard figure { margin-top: 20px; aspect-ratio: 16 / 7.2; border-radius: 12px; overflow: hidden; background: var(--panel); }
+    .wcard img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .wcard:hover img { transform: scale(1.04); }
+    .wcard p.desc { margin-top: 18px; color: var(--muted); font-size: 15.5px; max-width: 520px; }
+
+    /* Featured on */
+    .featured { padding: 10px 0 clamp(70px, 8vw, 110px); }
+    .featured p.k { text-align: center; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px clamp(28px, 5vw, 64px); margin-top: 28px; }
+    .logos a { color: #8b8d92; transition: color .25s; line-height: 1; }
+    .logos a:hover { color: var(--ink); }
+    .lg-bloom b { font-size: 25px; font-weight: 600; letter-spacing: -.04em; } .lg-bloom i { font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; margin-left: 4px; }
+    .lg-nyse { border: 2px solid currentColor; border-radius: 4px; padding: 3px 9px; font-size: 18px; font-weight: 600; letter-spacing: .1em; }
+    .lg-ntts { font-size: 15px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+    .lg-usa { display: inline-flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 600; letter-spacing: -.02em; } .lg-usa::before { content: ""; width: 19px; height: 19px; border-radius: 50%; background: currentColor; }
+    .lg-nasdaq { font-size: 23px; font-weight: 600; letter-spacing: -.03em; }
+    .lg-clarion { font-family: var(--serif); font-size: 23px; }
+
+    /* Brands */
+    .brands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .bcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .bcard:hover { border-color: #cfcabd; transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(20, 30, 50, .55); }
+    .browser { margin: 14px 14px 0; border-radius: 12px 12px 8px 8px; overflow: hidden; background: #e9e6df; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
+    .browser .chrome { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; }
+    .browser .chrome i { width: 9px; height: 9px; border-radius: 50%; background: #cfcac0; }
+    .browser .chrome span { flex: 1; margin-left: 8px; height: 19px; line-height: 19px; border-radius: 6px; background: #fff; font-size: 11px; color: var(--muted); text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .browser .shot { aspect-ratio: 16 / 10.4; overflow: hidden; background: #fff; }
+    .browser .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+    .bcard:hover .shot img { transform: scale(1.03); }
+    .bcard .body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 22px 24px 24px; }
+    .bcard .k { font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .bcard h3 { margin-top: 8px; font: 400 clamp(26px, 2.5vw, 32px)/1.1 var(--serif); letter-spacing: -.025em; }
+    .bcard p { margin: 10px 0 22px; color: var(--muted); font-size: 15px; }
+    .bcard .chip { margin-top: auto; gap: 8px; }
+    .bcard:hover .chip { background: var(--accent); color: #fff; }
+
+    /* About */
+    .about { background: var(--panel); }
+    .about .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+    .about figure { border-radius: 20px; overflow: hidden; aspect-ratio: 1 / 1.05; background: #7e7f80; }
+    .about figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+    .about h2 { margin-top: 16px; font: 400 clamp(42px, 5vw, 62px)/1.05 var(--serif); letter-spacing: -.03em; }
+    .about .txt p.sub { color: var(--ink); margin-top: 12px; font: 400 clamp(22px, 2.3vw, 28px)/1.2 var(--serif); letter-spacing: -.015em; max-width: 480px; }
+    .about .txt p { margin-top: 20px; color: #4d5157; max-width: 540px; font-size: 16.5px; }
+    .about .txt p.sign { color: var(--ink); margin-top: 30px; font: italic 400 30px/1 var(--serif); letter-spacing: -.02em; }
+    .about dl { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 30px; padding-top: 26px; border-top: 1px solid #dcd8ce; max-width: 540px; }
+    .about dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .about dd { margin-top: 4px; font: 400 21px/1.2 var(--serif); }
+
+    /* Industries */
+    .ind { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .icard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 26px 24px; min-height: 250px; transition: border-color .3s, transform .3s; }
+    .icard:hover { border-color: #cfcabd; transform: translateY(-3px); }
+    .icard .ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--panel); color: var(--accent); }
+    .icard .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .icard .k { margin-top: 22px; font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .icard h3 { margin-top: 6px; font: 400 27px/1.15 var(--serif); letter-spacing: -.02em; }
+    .icard p { margin-top: 10px; color: var(--muted); font-size: 15px; }
+    .icard .tagline { margin-top: auto; padding-top: 20px; font-size: 13.5px; color: var(--ink); font-weight: 500; }
+    .icard.own { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .icard.own .ic { background: rgba(255,255,255,.14); color: #fff; }
+    .icard.own .k, .icard.own p, .icard.own .tagline { color: rgba(255,255,255,.82); }
+    .icard.own:hover { border-color: var(--accent-deep); background: var(--accent-deep); }
+
+    /* Process */
+    .process .wrap { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 44px); align-items: start; }
+    .stick { position: sticky; top: 100px; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; background: var(--panel); }
+    .stick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s; }
+    .stick img.on { opacity: 1; }
+    .step { min-height: min(72vh, 620px); display: flex; flex-direction: column; justify-content: center; padding: 50px 0; border-bottom: 1px solid var(--line); }
+    .step:last-child { border-bottom: 0; }
+    .step .k { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .step h3 { margin-top: 12px; font: 400 clamp(30px, 3.2vw, 40px)/1.1 var(--serif); letter-spacing: -.025em; }
+    .step p { margin-top: 14px; color: var(--muted); max-width: 560px; }
+    .note { margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .note b { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .note span { display: block; margin-top: 6px; color: #4d5157; max-width: 400px; }
+
+    /* Media */
+    .media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .mcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+    .mcard .frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; background: #14161a; overflow: hidden; }
+    .mcard .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .mcard .frame:hover img { transform: scale(1.04); }
+    .mcard .frame:hover .play { transform: scale(1.08); }
+    .mcard .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .mcard .body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 22px 24px 24px; }
+    .mcard .k { font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .mcard h3 { margin-top: 8px; font: 400 25px/1.15 var(--serif); letter-spacing: -.02em; }
+    .mcard p { margin: 10px 0 20px; color: var(--muted); font-size: 15px; }
+    .mcard .chip { margin-top: auto; }
+    .mcard .frame.paper { display: grid; place-items: center; background: var(--panel); color: var(--ink); padding: 24px; text-align: center; }
+    .paper .stack { display: grid; gap: 14px; justify-items: center; color: #6f7278; }
+
+    /* Record panel */
+    .record .panel { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); background: var(--accent-deep); color: #fff; border-radius: 24px; overflow: hidden; }
+    .record figure { position: relative; min-height: 480px; }
+    .record figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+    .record figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, var(--accent-deep)); }
+    .record .body { padding: clamp(36px, 5vw, 70px) clamp(24px, 5vw, 64px); }
+    .record h2 { font: 400 clamp(32px, 3.6vw, 44px)/1.1 var(--serif); letter-spacing: -.025em; }
+    .rows { margin-top: 20px; }
+    .rrow { display: grid; grid-template-columns: 124px 1fr 34px; gap: 18px; align-items: start; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+    .rrow .d b { display: block; font: 300 50px/1 var(--serif); letter-spacing: -.03em; }
+    .rrow .d span { display: block; margin-top: 6px; font-size: 13.5px; color: rgba(255,255,255,.7); }
+    .rrow h3 { font: 400 clamp(21px, 2.1vw, 26px)/1.18 var(--serif); letter-spacing: -.015em; }
+    .rrow p { margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.72); }
+    .rrow .go { display: grid; place-items: center; width: 34px; height: 26px; border-radius: 999px; background: rgba(255,255,255,.16); transition: background .25s, color .25s; }
+    a.rrow:hover .go { background: #fff; color: var(--accent-deep); }
+    .record .btn { margin-top: 30px; }
+
+    /* FAQ */
+    .faq { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq details { background: var(--panel); border-radius: 12px; }
+    .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 24px; font-size: 16.5px; font-weight: 500; cursor: pointer; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary svg { flex: none; width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.5; fill: none; transition: transform .3s; }
+    .faq details[open] summary svg { transform: rotate(45deg); }
+    .faq details p { padding: 0 24px 24px; color: #4d5157; max-width: 620px; }
+    .faq details a { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Closing + footer */
+    .closing { background: var(--panel); padding: clamp(70px, 8vw, 100px) 0 var(--pad); margin-top: clamp(72px, 9vw, 120px); }
+    .closing .top { text-align: center; }
+    .closing .mark { font-size: 44px; color: var(--ink); }
+    .closing h2 { margin: 18px auto 0; max-width: 560px; font: 400 clamp(40px, 5vw, 62px)/1.02 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+    .closing .top p { margin: 22px auto 30px; max-width: 400px; color: var(--muted); font-size: 18px; text-wrap: balance; }
+    .foot { margin-top: clamp(56px, 7vw, 84px); background: var(--card); border-radius: 22px; padding: clamp(20px, 2.6vw, 32px); }
+    .foot .grid { display: grid; grid-template-columns: minmax(0, 364px) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px clamp(24px, 4vw, 48px); }
+    .foot figure { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1 / 1.1; background: #7e7f80; grid-row: span 2; }
+    .foot figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+    .foot figure::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, transparent, rgba(20,22,26,.78)); }
+    .foot figcaption { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; color: #fff; font-size: 16px; line-height: 1.35; max-width: 230px; }
+    .foot h3 { font: 400 15.5px/1 var(--sans); color: var(--accent); margin: 10px 0 18px; }
+    .foot li { margin-bottom: 14px; font-size: 15.5px; }
+    .foot li a { transition: color .2s; } .foot li a:hover { color: var(--accent); }
+    .foot .say p { margin-top: 10px; font-size: 15.5px; color: #4d5157; max-width: 300px; }
+    .foot .say .mail { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 46px; padding: 0 6px 0 18px; border-radius: 999px; background: var(--panel); font-size: 15px; transition: background .2s; }
+    .foot .say .mail i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; }
+    .foot .say .mail:hover { background: #e6e2d8; }
+    .foot .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14.5px; }
+
+    /* 3D layers */
+    .net { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.6s ease; }
+    .net.on { opacity: 1; }
+    .hero-photo { z-index: 1; }
+
+    /* NYSE story */
+    .nyse-story { background: #121418; color: #fff; overflow: hidden; }
+    .nyse-story .wrap { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+    .nyse-story .eyebrow { color: #9fb6e0; }
+    .nyse-story h2 { margin-top: 18px; font: 400 clamp(38px, 4.6vw, 60px)/1.04 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
+    .nyse-story .lead { margin-top: 20px; max-width: 520px; color: rgba(255,255,255,.74); font-size: 17px; }
+    .reel { position: relative; aspect-ratio: 9 / 15.5; max-height: 760px; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 40px 90px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08); }
+    .reel video { width: 100%; height: 100%; object-fit: cover; }
+    .reel .tag { position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(10,12,16,.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+    .reel .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0 4px rgba(255,77,77,.2); }
+    .stamp { position: absolute; right: 16px; bottom: 22px; display: grid; place-items: center; width: 118px; height: 118px; border-radius: 50%; background: var(--bg); color: var(--ink); text-align: center; transform: rotate(-10deg); box-shadow: 0 16px 40px -16px rgba(0,0,0,.8); }
+    .stamp b { display: block; border: 2px solid currentColor; border-radius: 4px; padding: 1px 8px; font-size: 19px; font-weight: 600; letter-spacing: .1em; }
+    .stamp span { display: block; margin-top: 6px; font-size: 10.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; line-height: 1.3; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 34px; border-top: 1px solid rgba(255,255,255,.14); }
+    .stats div { padding: 22px 16px 0 0; }
+    .stats b { display: block; font: 300 clamp(40px, 4.4vw, 56px)/1 var(--serif); letter-spacing: -.03em; }
+    .stats span { display: block; margin-top: 8px; font-size: 13.5px; color: rgba(255,255,255,.66); }
+    .then { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; margin-top: 34px; padding: 14px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+    .then img { width: 150px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; border-radius: 10px; }
+    .then b { display: block; font: 400 22px/1.2 var(--serif); letter-spacing: -.015em; }
+    .then p { margin-top: 8px; font-size: 14.5px; color: rgba(255,255,255,.7); }
+    .nyse-story .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .nyse-story .btn.plain { border: 1px solid rgba(255,255,255,.25); }
+
+    /* In the room: 3D carousel with a plain grid underneath */
+    .room .stage { position: relative; height: clamp(440px, 58vw, 640px); margin-top: 8px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .room .stage:active { cursor: grabbing; }
+    .room .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .room .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 760px; margin: 18px auto 0; }
+    .room .cap { min-height: 64px; }
+    .room .cap .k { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .room .cap h3 { margin-top: 6px; font: 400 clamp(22px, 2.4vw, 28px)/1.15 var(--serif); letter-spacing: -.02em; }
+    .room .nav-btns { display: flex; gap: 10px; flex: none; }
+    .room .nav-btns button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); transition: background .2s, color .2s, border-color .2s; }
+    .room .nav-btns button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .room .hint { text-align: center; margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .room .stage, .room .bar, .room .hint { display: none; }
+    .room.is3d .stage { display: block; } .room.is3d .bar { display: flex; } .room.is3d .hint { display: block; }
+    .room.is3d .grid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+    .room .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .room .grid figure { border-radius: 14px; overflow: hidden; background: var(--panel); }
+    .room .grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .room .grid figcaption { padding: 12px 14px 14px; font-size: 14px; }
+    .room .grid figcaption small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+
+    /* Reveal */
+    .rv { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .rv.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rv { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: .01ms !important; }
+    }
+
+    @media (max-width: 1000px) {
+      .room .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brands .bcard:last-child { grid-column: 1 / -1; }
+      .ind, .media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media .mcard:last-child { grid-column: 1 / -1; }
+      .foot .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .foot figure { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 16 / 12; }
+      .foot .say { grid-column: 1 / -1; }
+    }
+    @media (max-width: 820px) {
+      .nav .wrap { grid-template-columns: auto 1fr; height: 64px; }
+      .nav nav { display: none; }
+      .hero .wrap { grid-template-columns: 1fr; min-height: 0; }
+      .hero-copy { padding: 116px 0 0; }
+      .hero-photo { height: 440px; min-height: 0; margin-top: 8px; }
+      .hero-photo img { height: 100%; }
+      .feature { margin-top: 36px; }
+      .work, .about .wrap, .process .wrap, .record .panel, .nyse-story .wrap { grid-template-columns: 1fr; }
+      .reel { max-width: 420px; width: 100%; margin: 0 auto; }
+      .stamp { right: 12px; }
+      .stick { position: relative; top: 0; aspect-ratio: 4 / 3; }
+      .step { min-height: 0; padding: 40px 0; }
+      .record figure { min-height: 300px; }
+      .record figure::after { background: linear-gradient(180deg, transparent 55%, var(--accent-deep)); }
+    }
+    @media (max-width: 600px) {
+      .ind, .media, .brands { grid-template-columns: 1fr; }
+      .feature { grid-template-columns: 128px 1fr; }
+      .feature .body { padding: 16px 18px; gap: 10px; }
+      .feature .t { font-size: 15.5px; }
+      .wcard { padding: 18px; }
+      .wcard figure { aspect-ratio: 16 / 9; }
+      .icard { min-height: 0; }
+      .rrow { grid-template-columns: 78px 1fr; }
+      .rrow .go { display: none; }
+      .rrow .d b { font-size: 40px; }
+      .then { grid-template-columns: 96px 1fr; gap: 16px; }
+      .then img { width: 96px; }
+      .stats span { font-size: 12.5px; }
+      .stamp { width: 96px; height: 96px; } .stamp b { font-size: 16px; } .stamp span { font-size: 9px; }
+      .eyebrow::before, .eyebrow::after { width: 26px; }
+      .hero .actions .btn { height: 46px; }
+    }
   </style>
 </head>
-<body class="font-sans text-slate-200 antialiased selection:bg-accent-500/30">
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- NAV -->
-  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-ink-950/75 backdrop-blur-xl">
-    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-      <a href="#top" class="flex items-center gap-2.5">
-        <span class="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-accent-400 to-accent-600 text-sm font-bold text-white">NB</span>
-        <span class="font-semibold tracking-tight text-white">Nicholas Biuso</span>
-      </a>
-      <div class="hidden items-center gap-8 text-sm text-slate-400 md:flex">
-        <a href="#solutions" class="hover:text-white">Solutions</a>
-        <a href="#pipeline" class="hover:text-white">Lead Intelligence</a>
-        <a href="#industries" class="hover:text-white">Industries</a>
-        <a href="#press" class="hover:text-white">NYSE</a>
-        <a href="#about" class="hover:text-white">About</a>
-      </div>
-      <a href="mailto:nick@yessmile.ai?subject=Operations%20call" class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink-950 transition hover:bg-accent-400">Book a Call</a>
-    </nav>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#nyse">NYSE</a></li>
+          <li><a href="#brands">Brands</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#media">Media</a></li>
+        </ul>
+      </nav>
+      <a class="mark" href="#top" aria-label="Nicholas Biuso, back to top">N<span>/</span>B</a>
+      <a class="cta" href="#contact">Let's Connect</a>
+    </div>
   </header>
 
-  <main id="top">
-
+  <main id="main">
     <!-- HERO -->
-    <section class="relative overflow-hidden pt-28 sm:pt-36">
-      <div class="grid-bg pointer-events-none absolute inset-0"></div>
-      <div class="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-accent-500/20 blur-[120px]"></div>
-
-      <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:pb-28">
-        <div class="lg:col-span-7">
-          <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-            Interviewed 3× on the NYSE floor · Proven across 5 industries
-          </p>
-          <h1 class="text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            Your sales team shouldn't be <span class="font-serif font-normal italic text-accent-400">guessing.</span>
-          </h1>
-          <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">
-            I help businesses eliminate operational inefficiencies by building custom CRMs and sales tools designed around how <em class="text-slate-200 not-italic font-medium">your</em> business actually runs — so your team gets accuracy, your company gets scale, and you get insight into every stage of every lead.
-          </p>
-          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-accent-500/25 transition hover:bg-accent-600">
-              Get an Operations Audit
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-            <a href="#industries" class="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3.5 font-semibold text-white transition hover:bg-white/5">See where it's proven</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="net" id="net" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Founder of YesSmile.AI, GuaranTeeth &amp; Altora</p>
+          <h1 id="hero-title">Founder, Operator and Systems Builder</h1>
+          <p class="lede">I build businesses and the software behind them, so teams can sell more, run cleaner and spend their time on the work that matters.</p>
+          <div class="actions">
+            <a class="btn light" href="#contact">Let's Work Together <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+            <a class="btn plain" href="#work">See What I Build</a>
           </div>
-          <dl class="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-8">
-            <div><dt class="text-xs uppercase tracking-wider text-slate-500">Building</dt><dd class="mt-1 text-3xl font-bold text-white">6 yrs</dd></div>
-            <div><dt class="text-xs uppercase tracking-wider text-slate-500">Industries</dt><dd class="mt-1 text-3xl font-bold text-white">5+</dd></div>
-            <div><dt class="text-xs uppercase tracking-wider text-slate-500">Client month 1</dt><dd class="mt-1 text-3xl font-bold text-white">$800K</dd></div>
-          </dl>
+          <a class="feature" href="#media">
+            <span class="thumb"><img src="assets/video-yessmile.jpg" alt="" width="1280" height="720" /><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span></span>
+            <span class="body">
+              <span class="tag">On air · NYSE floor</span>
+              <span class="t">YesSmile.AI on New to The Street, aired on Bloomberg Television</span>
+              <span class="chip">Watch the interviews</span>
+            </span>
+          </a>
         </div>
+        <div class="hero-photo"><img src="assets/nick-hero.jpg" alt="Portrait of Nicholas Biuso" width="740" height="1250" fetchpriority="high" /></div>
+      </div>
+    </section>
 
-        <div class="relative lg:col-span-5">
-          <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-accent-500/30 via-transparent to-emerald-400/10 blur-2xl"></div>
-          <div class="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink-800">
-            <img src="assets/nick-headshot.jpg" alt="Nicholas Biuso, founder" class="aspect-[4/5] w-full object-cover object-top" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950 via-ink-950/70 to-transparent p-6 pt-20">
-              <p class="text-lg font-semibold text-white">Nicholas Biuso</p>
-              <p class="text-sm text-slate-400">Founder · Operator · Systems Builder</p>
-            </div>
+    <!-- STATEMENT -->
+    <section class="statement" aria-labelledby="statement-title">
+      <div class="wrap">
+        <p class="eyebrow rv">About Nicholas</p>
+        <h2 id="statement-title" class="rv" data-fill>Useful software, clear processes &amp; systems built around how a team actually works.</h2>
+        <div class="row rv">
+          <a class="btn" href="#contact">Let's Work Together <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+          <p class="seen"><span class="nyse">NYSE</span><span>Interviewed three times<b>on the NYSE floor</b></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" aria-label="What I build">
+      <div class="wrap work">
+        <a class="wcard rv" href="https://www.yessmile.ai/" target="_blank" rel="noopener">
+          <header><span class="num">01</span><h3>YesSmile.AI</h3><svg class="arrow i" viewBox="0 0 26 26"><path d="M4 13h18M15 6l7 7-7 7"/></svg></header>
+          <p class="kind">Software · Dental</p>
+          <figure><img src="assets/office-nyc.jpg" alt="Nicholas Biuso working from a Manhattan office" width="1050" height="1400" loading="lazy" style="object-position:50% 38%" /></figure>
+          <p class="desc">The AI platform that builds treatment presentations, answers patient questions and helps dental practices win case acceptance.</p>
+        </a>
+        <a class="wcard rv" style="--d:.08s" href="https://www.guaranteeth.net/" target="_blank" rel="noopener">
+          <header><span class="num">02</span><h3>GuaranTeeth</h3><svg class="arrow i" viewBox="0 0 26 26"><path d="M4 13h18M15 6l7 7-7 7"/></svg></header>
+          <p class="kind">Oral care</p>
+          <figure><img src="assets/stage-hyatt-regency.jpg" alt="Nicholas Biuso on stage at the Hyatt Regency presenting GuaranTeeth" width="1050" height="1400" loading="lazy" style="object-position:50% 58%" /></figure>
+          <p class="desc">An oral care brand built from the product up, in collaboration with dentists, and the operations that carry it.</p>
+        </a>
+        <a class="wcard rv" href="#industries">
+          <header><span class="num">03</span><h3>Custom CRM &amp; Sales Systems</h3><svg class="arrow i" viewBox="0 0 26 26"><path d="M4 13h18M15 6l7 7-7 7"/></svg></header>
+          <p class="kind">Consulting &amp; development</p>
+          <figure><img src="assets/team-working-session.jpg" alt="Nicholas Biuso in a working session with a client team" width="1400" height="1050" loading="lazy" style="object-position:60% 35%" /></figure>
+          <p class="desc">CRMs, sales tools and automation designed around the way your people already sell and serve.</p>
+        </a>
+        <a class="wcard rv" style="--d:.08s" href="#process">
+          <header><span class="num">04</span><h3>AI in Every Workflow</h3><svg class="arrow i" viewBox="0 0 26 26"><path d="M4 13h18M15 6l7 7-7 7"/></svg></header>
+          <p class="kind">The 100-Point AI System</p>
+          <figure><img src="assets/presenting-nyc.jpg" alt="Nicholas Biuso presenting the 100-Point AI System in New York City" width="1400" height="1050" loading="lazy" style="object-position:50% 38%" /></figure>
+          <p class="desc">A working map for putting AI into the day-to-day: voice agents, scheduling, supply chain and revenue.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- FEATURED ON -->
+    <section class="featured" aria-labelledby="featured-title">
+      <div class="wrap rv">
+        <p class="k" id="featured-title">As featured on</p>
+        <ul class="logos">
+          <li><a class="lg-bloom" target="_blank" rel="noopener" href="https://newtothestreet.com/video/ai-enhanced-smile-design-dental-wellness-guaranteeth-founder-on-oral-health-innovation/" aria-label="Bloomberg Television"><b>Bloomberg</b><i>Television</i></a></li>
+          <li><a class="lg-nyse" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5iaQmEP-f6w&amp;t=148s" aria-label="NYSE floor interview">NYSE</a></li>
+          <li><a class="lg-ntts" target="_blank" rel="noopener" href="https://newtothestreet.com/video/ai-enhanced-smile-design-dental-wellness-guaranteeth-founder-on-oral-health-innovation/">New to The Street</a></li>
+          <li><a class="lg-usa" target="_blank" rel="noopener" href="https://www.usatoday.com/press-release/story/33673/new-to-the-street-broadcasts-nationwide-on-bloomberg-television-featuring-opportunities-to-considertm-across-artificial-intelligence-healthcare-innovation-fintech-digital-assets-and-commoditie/">USA TODAY</a></li>
+          <li><a class="lg-nasdaq" target="_blank" rel="noopener" href="https://www.nasdaq.com/press-release/new-street-broadcasts-nationwide-bloomberg-television-featuring-opportunities">Nasdaq</a></li>
+          <li><a class="lg-clarion" target="_blank" rel="noopener" href="https://www.clarionledger.com/press-release/story/155985/new-to-the-street-broadcasts-nationwide-on-bloomberg-television-featuring-opportunities-to-considertm-across-artificial-intelligence-healthcare-innovation-fintech-digital-assets-and-commoditie/">The Clarion-Ledger</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NYSE STORY -->
+    <section class="nyse-story sec" id="nyse" aria-labelledby="nyse-title">
+      <div class="wrap">
+        <div class="reel rv">
+          <video src="assets/nyse-floor.mp4" poster="assets/nyse-floor.jpg" muted loop playsinline preload="none" aria-label="Behind the scenes at the NYSE MAC Desk before a New to The Street interview"></video>
+          <span class="tag">Behind the scenes · NYSE MAC Desk</span>
+          <div class="stamp" aria-hidden="true"><div><b>NYSE</b><span>Interviewed<br />3× on the floor</span></div></div>
+        </div>
+        <div class="rv" style="--d:.1s">
+          <p class="eyebrow">The New York Stock Exchange</p>
+          <h2 id="nyse-title">From a living room to the floor of the NYSE.</h2>
+          <p class="lead">Three interviews at the NYSE MAC Desk with New to The Street, on both companies. Two aired nationwide on Bloomberg Television.</p>
+          <div class="stats">
+            <div><b>03</b><span>Interviews on the floor</span></div>
+            <div><b>02</b><span>Aired on Bloomberg TV</span></div>
+            <div><b>02</b><span>Companies featured</span></div>
           </div>
-          <div class="absolute -left-4 top-10 hidden rounded-2xl border border-white/10 bg-ink-900/90 p-4 shadow-2xl backdrop-blur sm:block lg:-left-10">
-            <p class="text-xs text-slate-500">Lead #4,218 · Stage</p>
-            <p class="mt-1 flex items-center gap-2 text-sm font-semibold text-white"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>Proposal → Closing</p>
-            <div class="mt-3 h-1.5 w-40 overflow-hidden rounded-full bg-white/10"><div class="h-full w-4/5 rounded-full bg-gradient-to-r from-accent-400 to-emerald-400"></div></div>
+          <div class="then">
+            <img src="assets/nyse-2021-2025.jpg" alt="Split image: Nicholas Biuso at home in May 2021, and on the NYSE floor in June 2025" width="1080" height="1350" loading="lazy" />
+            <div><b>May 2021 → June 2025</b><p>Four years from pitching an idea at home to talking GuaranTeeth on the floor of the New York Stock Exchange.</p></div>
+          </div>
+          <div class="actions">
+            <a class="btn light" href="#media">Watch the interviews <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LOGO / TRUST STRIP -->
-    <section class="border-y border-white/5 bg-ink-900/60">
-      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <p class="text-center text-xs font-medium uppercase tracking-[0.2em] text-slate-500">Founded, built &amp; presented</p>
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-x-14 gap-y-8 opacity-90">
-          <!-- YesSmile wordmark -->
-          <div class="flex items-center gap-2 text-2xl font-bold tracking-tight text-white">
-            <svg class="h-8 w-8" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#5eb3ff" stroke-width="2"/><path d="M9 18c2 4 12 4 14 0" stroke="#5eb3ff" stroke-width="2.5" stroke-linecap="round"/><circle cx="11.5" cy="12.5" r="1.6" fill="#5eb3ff"/><circle cx="20.5" cy="12.5" r="1.6" fill="#5eb3ff"/></svg>
-            <span>Yes<span class="text-accent-400">Smile</span><span class="text-base font-medium text-slate-500">.ai</span></span>
-          </div>
-          <!-- GuaranTeeth wordmark -->
-          <div class="relative text-2xl font-semibold tracking-tight text-white">
-            Guaran<span class="relative">T<svg class="absolute -top-2 left-0 h-3 w-5" viewBox="0 0 20 12" fill="#2f8fff"><path d="M2 10 L10 2 L18 6 L18 10 Z"/></svg></span>eeth
-          </div>
-          <div class="flex items-center gap-3">
-            <span class="rounded border-2 border-white px-2 py-0.5 text-xl font-black tracking-[0.08em] text-white">NYSE</span>
-            <span class="text-xs leading-tight text-slate-400">3 interviews on<br/>the trading floor</span>
-          </div>
-          <div class="text-lg font-medium text-slate-300">Hyatt Regency <span class="text-slate-500">· Keynote stage</span></div>
+    <!-- BRANDS -->
+    <section class="sec" id="brands" aria-labelledby="brands-title">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 id="brands-title">The brands I've built</h2>
+          <p>Software, a consumer brand and a studio. Each one live, each one running on the systems I sell.</p>
         </div>
-
-        <!-- PRESS: each logo links to the source -->
-        <div class="mx-auto mt-10 max-w-5xl border-t border-white/10 pt-9">
-          <p class="text-center text-xs font-medium uppercase tracking-[0.2em] text-slate-500">As featured on</p>
-          <div class="mt-7 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
-            <a href="https://newtothestreet.com/video/ai-enhanced-smile-design-dental-wellness-guaranteeth-founder-on-oral-health-innovation/" target="_blank" rel="noopener" class="flex items-baseline gap-2 text-white opacity-80 transition hover:opacity-100" aria-label="Bloomberg Television, via New to The Street">
-              <span class="text-[1.7rem] font-extrabold tracking-tight">Bloomberg</span><span class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-slate-300">Television</span>
-            </a>
-            <a href="https://www.usatoday.com/press-release/story/33673/new-to-the-street-broadcasts-nationwide-on-bloomberg-television-featuring-opportunities-to-considertm-across-artificial-intelligence-healthcare-innovation-fintech-digital-assets-and-commoditie/" target="_blank" rel="noopener" class="flex items-center gap-2.5 text-white opacity-80 transition hover:opacity-100" aria-label="USA TODAY">
-              <span class="h-7 w-7 rounded-full bg-[#009bff]"></span><span class="text-2xl font-extrabold tracking-tight">USA TODAY</span>
-            </a>
-            <a href="https://www.nasdaq.com/press-release/new-street-broadcasts-nationwide-bloomberg-television-featuring-opportunities" target="_blank" rel="noopener" class="flex items-center gap-1.5 text-white opacity-80 transition hover:opacity-100" aria-label="Nasdaq">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="#0996c7" aria-hidden="true"><path d="M14.5 2h6l-8 20h-6z"/><path d="M3 14l2.6-6.5h5.2L8.2 14z" opacity=".75"/></svg><span class="text-2xl font-bold tracking-tight">Nasdaq</span>
-            </a>
-            <a href="https://www.clarionledger.com/press-release/story/155985/new-to-the-street-broadcasts-nationwide-on-bloomberg-television-featuring-opportunities-to-considertm-across-artificial-intelligence-healthcare-innovation-fintech-digital-assets-and-commoditie/" target="_blank" rel="noopener" class="font-serif text-2xl text-white opacity-80 transition hover:opacity-100" aria-label="The Clarion-Ledger">
-              The Clarion-Ledger
-            </a>
-            <a href="https://newtothestreet.com/video/ai-enhanced-smile-design-dental-wellness-guaranteeth-founder-on-oral-health-innovation/" target="_blank" rel="noopener" class="text-lg font-semibold uppercase leading-none tracking-wide text-white opacity-80 transition hover:opacity-100" aria-label="New to The Street">
-              New to <span class="text-accent-400">The Street</span>
-            </a>
-          </div>
-          <p class="mx-auto mt-7 max-w-2xl text-center text-xs leading-relaxed text-slate-500">Interviews broadcast nationwide on Bloomberg Television via New to The Street. Press releases published on USA TODAY, Nasdaq and the Clarion-Ledger.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROBLEM -->
-    <section class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-      <div class="reveal max-w-3xl">
-        <p class="text-sm font-semibold uppercase tracking-widest text-accent-400">The real problem</p>
-        <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">Growth breaks the systems that got you here.</h2>
-        <p class="mt-5 text-lg text-slate-400">Most companies don't have a sales problem — they have a visibility problem. Leads live in spreadsheets, inboxes, and memory. Off-the-shelf CRMs force your process into someone else's template. The result is predictable:</p>
-      </div>
-      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="reveal rounded-2xl border border-white/10 bg-ink-900 p-6">
-          <p class="text-3xl">🕳️</p>
-          <h3 class="mt-4 font-semibold text-white">Leads fall through cracks</h3>
-          <p class="mt-2 text-sm text-slate-400">No single source of truth for who was contacted, when, and what happens next.</p>
-        </div>
-        <div class="reveal rounded-2xl border border-white/10 bg-ink-900 p-6">
-          <p class="text-3xl">📉</p>
-          <h3 class="mt-4 font-semibold text-white">Forecasts are guesses</h3>
-          <p class="mt-2 text-sm text-slate-400">Leadership makes decisions on stale, inaccurate pipeline data.</p>
-        </div>
-        <div class="reveal rounded-2xl border border-white/10 bg-ink-900 p-6">
-          <p class="text-3xl">⏳</p>
-          <h3 class="mt-4 font-semibold text-white">Reps do admin, not sales</h3>
-          <p class="mt-2 text-sm text-slate-400">Hours lost each week to manual entry, follow-up tracking, and reporting.</p>
-        </div>
-        <div class="reveal rounded-2xl border border-white/10 bg-ink-900 p-6">
-          <p class="text-3xl">🧱</p>
-          <h3 class="mt-4 font-semibold text-white">Scaling hits a wall</h3>
-          <p class="mt-2 text-sm text-slate-400">Every new hire or location multiplies the chaos instead of the revenue.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOLUTIONS -->
-    <section id="solutions" class="relative border-t border-white/5 bg-ink-900/40 py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div class="max-w-2xl">
-            <p class="text-sm font-semibold uppercase tracking-widest text-accent-400">What we do</p>
-            <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">Consulting that diagnoses. <span class="font-serif font-normal italic text-slate-300">Software that fixes.</span></h2>
-          </div>
-          <p class="max-w-md text-slate-400">We don't hand you a slide deck and leave. We find the bottleneck, then build the tool that removes it.</p>
-        </div>
-
-        <div class="mt-14 grid gap-5 md:grid-cols-2">
-          <article class="reveal group rounded-3xl border border-white/10 bg-gradient-to-b from-ink-800 to-ink-900 p-8 transition hover:border-accent-500/40">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-accent-500/15 text-accent-400">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+        <div class="brands">
+          <a class="bcard rv" style="--d:0.00s" href="https://www.yessmile.ai/" target="_blank" rel="noopener">
+            <div class="browser" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>yessmile.ai</span></div><div class="shot"><img src="assets/site-yessmile.jpg" alt="" width="1200" height="750" loading="lazy" /></div></div>
+            <div class="body">
+              <p class="k">Software · Dental AI</p>
+              <h3>YesSmile.AI</h3>
+              <p>The AI platform that builds treatment presentations, answers patient questions and helps dental practices win case acceptance, with the CRM behind it.</p>
+              <span class="chip">Visit yessmile.ai <svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
             </div>
-            <h3 class="mt-6 text-xl font-semibold text-white">Operational Consulting</h3>
-            <p class="mt-3 text-slate-400">A hands-on audit of how work actually flows through your business. We map every handoff, find where time and revenue leak, and deliver a prioritized fix plan.</p>
-          </article>
-          <article class="reveal group rounded-3xl border border-white/10 bg-gradient-to-b from-ink-800 to-ink-900 p-8 transition hover:border-accent-500/40">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-accent-500/15 text-accent-400">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg>
+          </a>
+          <a class="bcard rv" style="--d:0.08s" href="https://www.guaranteeth.net/" target="_blank" rel="noopener">
+            <div class="browser" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>guaranteeth.net</span></div><div class="shot"><img src="assets/site-guaranteeth.jpg" alt="" width="1200" height="750" loading="lazy" /></div></div>
+            <div class="body">
+              <p class="k">Consumer brand · Oral care</p>
+              <h3>GuaranTeeth</h3>
+              <p>Premium oral care at everyday prices: toothbrushes, whitening and essentials for the whole family, plus custom-branded products for dental practices.</p>
+              <span class="chip">Visit guaranteeth.net <svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
             </div>
-            <h3 class="mt-6 text-xl font-semibold text-white">Custom CRM Systems</h3>
-            <p class="mt-3 text-slate-400">A CRM built around your process, your terminology, and your deal cycle — not a generic template your team works around. Your data, your rules, your workflow.</p>
-          </article>
-          <article class="reveal group rounded-3xl border border-white/10 bg-gradient-to-b from-ink-800 to-ink-900 p-8 transition hover:border-accent-500/40">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-accent-500/15 text-accent-400">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          </a>
+          <a class="bcard rv" style="--d:0.16s" href="https://www.altora.studio/" target="_blank" rel="noopener">
+            <div class="browser" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>altora.studio</span></div><div class="shot"><img src="assets/site-altora.jpg" alt="" width="1200" height="750" loading="lazy" /></div></div>
+            <div class="body">
+              <p class="k">Studio · Bespoke software</p>
+              <h3>Altora</h3>
+              <p>A studio that builds bespoke software platforms, websites and applications made to fit exactly how a business runs.</p>
+              <span class="chip">Visit altora.studio <svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
             </div>
-            <h3 class="mt-6 text-xl font-semibold text-white">Sales Accuracy Tools</h3>
-            <p class="mt-3 text-slate-400">Automated follow-ups, rep scorecards, commission tracking, and real-time dashboards that give sales teams precision and give leaders numbers they can trust.</p>
-          </article>
-          <article class="reveal group rounded-3xl border border-white/10 bg-gradient-to-b from-ink-800 to-ink-900 p-8 transition hover:border-accent-500/40">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-accent-500/15 text-accent-400">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-            </div>
-            <h3 class="mt-6 text-xl font-semibold text-white">Scaling Infrastructure</h3>
-            <p class="mt-3 text-slate-400">Systems that let you add reps, locations, and product lines without adding chaos — with AI and automation handling the repetitive work.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PIPELINE INSIGHT -->
-    <section id="pipeline" class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-      <div class="reveal mx-auto max-w-3xl text-center">
-        <p class="text-sm font-semibold uppercase tracking-widest text-accent-400">Lead intelligence</p>
-        <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">Insight on every stage of every lead.</h2>
-        <p class="mt-5 text-lg text-slate-400">From first touch to repeat customer, you'll know exactly where each opportunity stands, who owns it, and what it's worth.</p>
-      </div>
-
-      <ol class="reveal mt-16 grid gap-4 md:grid-cols-5">
-        <li class="relative rounded-2xl border border-white/10 bg-ink-900 p-6">
-          <span class="text-xs font-semibold text-accent-400">01</span>
-          <h3 class="mt-2 font-semibold text-white">Capture</h3>
-          <p class="mt-2 text-sm text-slate-400">Every source tracked automatically. Nothing lost.</p>
-          <div class="mt-5 h-1 rounded-full bg-accent-500/90"></div>
-        </li>
-        <li class="relative rounded-2xl border border-white/10 bg-ink-900 p-6">
-          <span class="text-xs font-semibold text-accent-400">02</span>
-          <h3 class="mt-2 font-semibold text-white">Qualify</h3>
-          <p class="mt-2 text-sm text-slate-400">Scored and routed to the right rep instantly.</p>
-          <div class="mt-5 h-1 rounded-full bg-accent-500/75"></div>
-        </li>
-        <li class="relative rounded-2xl border border-white/10 bg-ink-900 p-6">
-          <span class="text-xs font-semibold text-accent-400">03</span>
-          <h3 class="mt-2 font-semibold text-white">Engage</h3>
-          <p class="mt-2 text-sm text-slate-400">Follow-ups triggered on time, every time.</p>
-          <div class="mt-5 h-1 rounded-full bg-accent-500/60"></div>
-        </li>
-        <li class="relative rounded-2xl border border-white/10 bg-ink-900 p-6">
-          <span class="text-xs font-semibold text-accent-400">04</span>
-          <h3 class="mt-2 font-semibold text-white">Close</h3>
-          <p class="mt-2 text-sm text-slate-400">Accurate forecasts and clear next steps.</p>
-          <div class="mt-5 h-1 rounded-full bg-emerald-400/80"></div>
-        </li>
-        <li class="relative rounded-2xl border border-white/10 bg-ink-900 p-6">
-          <span class="text-xs font-semibold text-accent-400">05</span>
-          <h3 class="mt-2 font-semibold text-white">Retain</h3>
-          <p class="mt-2 text-sm text-slate-400">Lifetime value tracked; renewals never missed.</p>
-          <div class="mt-5 h-1 rounded-full bg-emerald-400"></div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- INDUSTRIES -->
-    <section id="industries" class="border-t border-white/5 bg-ink-900/40 py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal max-w-2xl">
-          <p class="text-sm font-semibold uppercase tracking-widest text-accent-400">Proven across verticals</p>
-          <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">Different industries. Same playbook. Real results.</h2>
-          <p class="mt-5 text-lg text-slate-400">The principles of a great operating system don't change — only the details do. We've proven it in each of these:</p>
-        </div>
-
-        <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="reveal rounded-2xl border border-white/10 bg-ink-900 p-7">
-            <p class="text-2xl">🦷</p>
-            <h3 class="mt-4 text-lg font-semibold text-white">Dental Offices</h3>
-            <p class="mt-2 text-sm text-slate-400">Patient pipelines, treatment-plan follow-up, and front-desk workflows that turn consults into accepted cases.</p>
-          </div>
-          <div class="reveal rounded-2xl border border-white/10 bg-ink-900 p-7">
-            <p class="text-2xl">🏢</p>
-            <h3 class="mt-4 text-lg font-semibold text-white">Real Estate Portfolios</h3>
-            <p class="mt-2 text-sm text-slate-400">Deal flow, property and tenant tracking, and portfolio-level visibility in one place.</p>
-          </div>
-          <div class="reveal rounded-2xl border border-white/10 bg-ink-900 p-7">
-            <p class="text-2xl">🩺</p>
-            <h3 class="mt-4 text-lg font-semibold text-white">Medical Supply</h3>
-            <p class="mt-2 text-sm text-slate-400">Account management, reorder cycles, and territory performance for B2B sales teams.</p>
-          </div>
-          <div class="reveal rounded-2xl border border-white/10 bg-ink-900 p-7">
-            <p class="text-2xl">💳</p>
-            <h3 class="mt-4 text-lg font-semibold text-white">Payment Processing</h3>
-            <p class="mt-2 text-sm text-slate-400">Merchant acquisition pipelines, residual tracking, and rep accountability for card-processing sales orgs.</p>
-          </div>
-          <div class="reveal rounded-2xl border border-white/10 bg-ink-900 p-7">
-            <p class="text-2xl">🏦</p>
-            <h3 class="mt-4 text-lg font-semibold text-white">Asset-Based Lending</h3>
-            <p class="mt-2 text-sm text-slate-400">Borrower intake, underwriting stages, and deal status visibility from application to funding.</p>
-          </div>
-          <a href="#contact" class="reveal group flex flex-col justify-between rounded-2xl border border-dashed border-accent-500/40 bg-accent-500/5 p-7 transition hover:bg-accent-500/10">
-            <div>
-              <p class="text-2xl">➕</p>
-              <h3 class="mt-4 text-lg font-semibold text-white">Your Industry</h3>
-              <p class="mt-2 text-sm text-slate-400">If you have leads, a team, and a process, we can systematize it.</p>
-            </div>
-            <span class="mt-5 text-sm font-semibold text-accent-400 group-hover:underline">Let's talk →</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONIAL -->
-    <section class="border-t border-white/5 bg-ink-900/40 py-24">
-      <figure class="reveal mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <svg class="mx-auto h-10 w-10 text-accent-400" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.3 25C5.6 25 3 22.2 3 18.3 3 12.6 7.4 7.6 13.4 6l1 2.2c-3.6 1.4-5.8 4.1-6 6.8.4-.1.8-.2 1.3-.2 3 0 5.2 2.2 5.2 5s-2.3 5.2-5.6 5.2zm15.6 0c-3.7 0-6.3-2.8-6.3-6.7 0-5.7 4.4-10.7 10.4-12.3l1 2.2c-3.6 1.4-5.8 4.1-6 6.8.4-.1.8-.2 1.3-.2 3 0 5.2 2.2 5.2 5s-2.3 5.2-5.6 5.2z"/></svg>
-        <blockquote class="mt-8 font-serif text-3xl leading-snug text-white sm:text-5xl">
-          “It was extremely easy to [use] once you know the flow. It's a <span class="italic text-accent-400">million times simpler</span> than most CRMs.”
-        </blockquote>
-        <figcaption class="mt-8">
-          <p class="font-semibold text-white">Eli B.</p>
-          <p class="text-sm text-slate-400">Supply Partner</p>
-        </figcaption>
-        <div class="mx-auto mt-12 inline-flex flex-col items-center gap-1 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 px-8 py-6 sm:flex-row sm:gap-5">
-          <span class="text-4xl font-bold text-emerald-400 sm:text-5xl">$800K</span>
-          <span class="text-left text-sm text-slate-300">processed by Eli in<br class="hidden sm:block" /> month one on our CRM</span>
-        </div>
-      </figure>
-    </section>
-
-    <!-- NYSE VIDEOS -->
-    <section id="press" class="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8">
-      <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <div class="max-w-2xl">
-          <p class="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-accent-400">
-            <span class="rounded border border-white px-1.5 py-px text-xs font-black tracking-[0.08em] text-white">NYSE</span> As seen on the floor
-          </p>
-          <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">Interviewed three times on the floor of the New York Stock Exchange.</h2>
-        </div>
-        <p class="max-w-md text-slate-400">Two of those interviews aired nationwide on Bloomberg Television via New to The Street — one on our software, one on our oral care brand.</p>
-      </div>
-      <div class="mt-12 grid gap-5 md:grid-cols-2">
-        <div class="reveal overflow-hidden rounded-3xl border border-white/10 bg-ink-900">
-          <div class="aspect-video">
-            <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/5iaQmEP-f6w?start=148" title="NYSE interview: YesSmile.AI" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-          <div class="px-6 py-4"><p class="font-semibold text-white">NYSE · YesSmile.AI</p><p class="text-sm text-slate-400">Our CRM &amp; sales software</p></div>
-        </div>
-        <div class="reveal overflow-hidden rounded-3xl border border-white/10 bg-ink-900">
-          <div class="aspect-video">
-            <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/eargZOC2HmI" title="NYSE interview: GuaranTeeth" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-          <div class="flex items-center justify-between gap-4 px-6 py-4"><div><p class="font-semibold text-white">NYSE · GuaranTeeth</p><p class="text-sm text-slate-400">Oral care products</p></div><a href="https://newtothestreet.com/video/ai-enhanced-smile-design-dental-wellness-guaranteeth-founder-on-oral-health-innovation/" target="_blank" rel="noopener" class="shrink-0 text-sm font-semibold text-accent-400 hover:underline">Full segment →</a></div>
+    <!-- ABOUT -->
+    <section class="about sec" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <figure class="rv"><img src="assets/nick-headshot.jpg" alt="Portrait of Nicholas Biuso" width="933" height="1400" loading="lazy" /></figure>
+        <div class="txt rv" style="--d:.1s">
+          <p class="eyebrow">About me</p>
+          <h2 id="about-title">Hi, I'm Nicholas.</h2>
+          <p class="sub">An operator first, then a builder.</p>
+          <p>Running my own companies taught me that good systems make a real difference, to the business and to the people doing the work.</p>
+          <p>Today I bring those lessons to teams across dental, real estate, construction, restaurants, insurance, medical supply, payments and lending. I like clear processes, useful software, and doing what I say I'll do.</p>
+          <p class="sign">Nicholas Biuso</p>
+          <dl>
+            <div><dt>Software</dt><dd>YesSmile.AI</dd></div>
+            <div><dt>Oral care</dt><dd>GuaranTeeth</dd></div>
+            <div><dt>Studio</dt><dd>Altora</dd></div>
+            <div><dt>From</dt><dd>Rochester, NY</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- IN THE ROOM (photos) -->
-    <section class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-      <div class="reveal max-w-2xl">
-        <p class="text-sm font-semibold uppercase tracking-widest text-accent-400">In the room</p>
-        <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">On stage. On the NYSE floor. In the work.</h2>
+    <!-- IN THE ROOM -->
+    <section class="room sec" id="room" aria-labelledby="room-title">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 id="room-title">In the room with the people who build</h2>
+          <p>Dentists, operators, founders and partners. Trust gets built in person.</p>
+        </div>
+        <div class="stage" id="room-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos: drag or use the arrow keys"></div>
+        <div class="bar">
+          <div class="cap" aria-live="polite"><p class="k" id="room-k"></p><h3 id="room-t"></h3></div>
+          <div class="nav-btns">
+            <button type="button" id="room-prev" aria-label="Previous photo"><svg class="i" viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+            <button type="button" id="room-next" aria-label="Next photo"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          </div>
+        </div>
+        <p class="hint">Drag to explore</p>
+        <div class="grid">
+          <figure data-k="New York" data-t="Building relationships, one handshake at a time"><img src="assets/handshake-nyc.jpg" alt="Nicholas Biuso shaking hands with a guest in a New York high-rise lounge" loading="lazy" /><figcaption><small>New York</small>Building relationships, one handshake at a time</figcaption></figure>
+          <figure data-k="Teeth By · Powered by GuaranTeeth" data-t="Custom-branded dental products for practices"><img src="assets/booth-teeth-by.jpg" alt="Nicholas Biuso at the Teeth By booth, powered by GuaranTeeth" loading="lazy" /><figcaption><small>Teeth By · Powered by GuaranTeeth</small>Custom-branded dental products for practices</figcaption></figure>
+          <figure data-k="Hyatt Regency" data-t="Launching Teeth By on stage"><img src="assets/stage-handshake.jpg" alt="Nicholas Biuso shaking hands on stage at the Hyatt Regency" loading="lazy" /><figcaption><small>Hyatt Regency</small>Launching Teeth By on stage</figcaption></figure>
+          <figure data-k="Dental partners" data-t="At the New York Center for Cosmetic Dentistry"><img src="assets/nyccd-visit.jpg" alt="Nicholas Biuso with a dentist at the New York Center for Cosmetic Dentistry" loading="lazy" /><figcaption><small>Dental partners</small>At the New York Center for Cosmetic Dentistry</figcaption></figure>
+          <figure data-k="Working sessions" data-t="Walking a business owner through the system"><img src="assets/client-session.jpg" alt="Nicholas Biuso in a one-on-one working session with a laptop" loading="lazy" /><figcaption><small>Working sessions</small>Walking a business owner through the system</figcaption></figure>
+          <figure data-k="DarkCon" data-t="Trust in service, leadership in practice"><img src="assets/darkcon-gala.jpg" alt="Nicholas Biuso with a guest at the DarkCon gala" loading="lazy" /><figcaption><small>DarkCon</small>Trust in service, leadership in practice</figcaption></figure>
+          <figure data-k="GuaranTeeth" data-t="Representing the brand on the road"><img src="assets/guaranteeth-event.jpg" alt="Nicholas Biuso in a GuaranTeeth polo with a guest at an event" loading="lazy" /><figcaption><small>GuaranTeeth</small>Representing the brand on the road</figcaption></figure>
+          <figure data-k="New York City" data-t="Presenting the 100-Point AI System"><img src="assets/presenting-nyc.jpg" alt="Nicholas Biuso presenting the 100-Point AI System in New York City" loading="lazy" /><figcaption><small>New York City</small>Presenting the 100-Point AI System</figcaption></figure>
+        </div>
       </div>
-      <div class="mt-12 grid gap-4 md:grid-cols-12">
-        <figure class="reveal relative overflow-hidden rounded-3xl border border-white/10 md:col-span-7 md:row-span-2">
-          <img src="assets/presenting-nyc.jpg" alt="Nicholas presenting the 100-Point AI System in New York City" class="h-full min-h-[320px] w-full object-cover" loading="lazy" />
-          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-6 pt-16">
-            <p class="font-semibold text-white">Presenting “The 100-Point AI System”</p>
-            <p class="text-sm text-slate-300">New York City</p>
-          </figcaption>
-        </figure>
-        <figure class="reveal relative overflow-hidden rounded-3xl border border-white/10 md:col-span-5">
-          <img src="assets/stage-hyatt-regency.jpg" alt="Nicholas speaking on stage at the Hyatt Regency alongside GuaranTeeth partners" class="aspect-[4/3] w-full object-cover object-[50%_60%]" loading="lazy" />
-          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5 pt-14">
-            <p class="font-semibold text-white">Keynote · Hyatt Regency</p>
-            <p class="text-sm text-slate-300">Launching a dentist-led brand collaboration with GuaranTeeth</p>
-          </figcaption>
-        </figure>
-        <figure class="reveal relative overflow-hidden rounded-3xl border border-white/10 md:col-span-5">
-          <img src="assets/team-working-session.jpg" alt="Nicholas in a working session with a client team" class="aspect-[4/3] w-full object-cover" loading="lazy" />
-          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5 pt-14">
-            <p class="font-semibold text-white">Hands-on build sessions</p>
-            <p class="text-sm text-slate-300">We work alongside your team, not from a distance</p>
-          </figcaption>
-        </figure>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section class="sec" id="industries" aria-labelledby="industries-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 id="industries-title">Software for the industries I serve</h2>
+          <p>Different businesses, the same problem: the work outgrew the tools. I build the system that fits.</p>
+        </div>
+        <div class="ind">
+          <article class="icard rv">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M7.5 3C5 3 3.5 5 3.5 7.5c0 2.4 1 3.6 1.5 6 .5 2.6 1 7.5 2.8 7.5 1.7 0 1.2-5.5 4.2-5.500s2.5 5.5 4.2 5.500c1.8 0 2.3-4.9 2.8-7.5.5-2.4 1.5-3.6 1.5-6C20.5 5 19 3 16.5 3c-1.9 0-2.8 1-4.5 1S9.4 3 7.5 3z"/></svg></span>
+            <p class="k">01 · Dental</p>
+            <h3>Dental practices</h3>
+            <p>Treatment presentations, patient CRM and AI follow-up that turn consults into accepted cases.</p>
+            <p class="tagline">Powered by YesSmile.AI</p>
+          </article>
+          <article class="icard rv" style="--d:.06s">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.500M5.5 9.800V20h13V9.800M10 20v-5.500h4V20"/></svg></span>
+            <p class="k">02 · Real estate</p>
+            <h3>Real estate teams</h3>
+            <p>One pipeline for every lead, follow-up and deal, so nothing depends on someone's memory.</p>
+            <p class="tagline">Custom CRM</p>
+          </article>
+          <article class="icard rv" style="--d:.12s">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16zM3.5 8 12 12.5 20.5 8M12 12.500v8"/></svg></span>
+            <p class="k">03 · Medical supply</p>
+            <h3>Medical supply</h3>
+            <p>Orders, accounts and reps in one place, with the reporting an operator needs to run the day.</p>
+            <p class="tagline">Sales &amp; operations tools</p>
+          </article>
+          <article class="icard rv">
+            <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 14.500h3.5"/></svg></span>
+            <p class="k">04 · Payments</p>
+            <h3>Payments</h3>
+            <p>Sales systems for merchant teams: clean pipelines, faster onboarding and visibility by rep.</p>
+            <p class="tagline">CRM &amp; automation</p>
+          </article>
+          <article class="icard rv" style="--d:.06s">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4z"/></svg></span>
+            <p class="k">05 · Lending</p>
+            <h3>Lending</h3>
+            <p>From application to funded, every file tracked and every next step assigned.</p>
+            <p class="tagline">Pipeline &amp; workflow software</p>
+          </article>
+          <article class="icard rv" style="--d:.12s">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-4 7 4v11M9 20v-6h6v6M9 10.5h.01M15 10.5h.01"/></svg></span>
+            <p class="k">06 · Construction</p>
+            <h3>Construction</h3>
+            <p>Bids, jobs and crews tracked from first estimate to final invoice.</p>
+            <p class="tagline">Job &amp; pipeline tracking</p>
+          </article>
+          <article class="icard rv">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2 1.500-3 4-3 7.500h3"/></svg></span>
+            <p class="k">07 · Restaurants</p>
+            <h3>Restaurants</h3>
+            <p>Guests, catering and repeat business managed in one system instead of five apps.</p>
+            <p class="tagline">CRM &amp; automation</p>
+          </article>
+          <article class="icard rv" style="--d:.06s">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4.500 6v5.500c0 4.500 3 7.800 7.500 9.500 4.500-1.700 7.500-5 7.500-9.500V6zM9 12l2.200 2.200L15.200 10"/></svg></span>
+            <p class="k">08 · Insurance</p>
+            <h3>Insurance</h3>
+            <p>Quotes, renewals and follow-up on a schedule, so no policy slips through.</p>
+            <p class="tagline">Sales systems</p>
+          </article>
+          <a class="icard own rv" style="--d:.12s" href="#contact">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+            <p class="k">Next</p>
+            <h3>Your industry</h3>
+            <p>If your team has outgrown spreadsheets and off-the-shelf tools, let's look at what a system built for you would do.</p>
+            <p class="tagline">Start a conversation →</p>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- PROCESS -->
-    <section class="border-t border-white/5 bg-ink-900/40 py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-2xl text-center">
-          <p class="text-sm font-semibold uppercase tracking-widest text-accent-400">How we work</p>
-          <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">Four steps from chaos to clarity.</h2>
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="wrap" style="display:block">
+        <div class="head rv">
+          <h2 id="process-title">A practical path from Problem to System</h2>
         </div>
-        <div class="mt-14 grid gap-8 md:grid-cols-4">
-          <div class="reveal">
-            <p class="font-serif text-5xl italic text-accent-400">1</p>
-            <h3 class="mt-3 text-lg font-semibold text-white">Diagnose</h3>
-            <p class="mt-2 text-sm text-slate-400">We audit your operations and sales process to find the highest-leverage bottlenecks.</p>
-          </div>
-          <div class="reveal">
-            <p class="font-serif text-5xl italic text-accent-400">2</p>
-            <h3 class="mt-3 text-lg font-semibold text-white">Design</h3>
-            <p class="mt-2 text-sm text-slate-400">We architect a system around how your team actually sells and serves customers.</p>
-          </div>
-          <div class="reveal">
-            <p class="font-serif text-5xl italic text-accent-400">3</p>
-            <h3 class="mt-3 text-lg font-semibold text-white">Build</h3>
-            <p class="mt-2 text-sm text-slate-400">We ship your custom CRM and tools fast — then train your team to own them.</p>
-          </div>
-          <div class="reveal">
-            <p class="font-serif text-5xl italic text-accent-400">4</p>
-            <h3 class="mt-3 text-lg font-semibold text-white">Scale</h3>
-            <p class="mt-2 text-sm text-slate-400">We measure, refine, and automate as you grow, so the system keeps up with you.</p>
+      </div>
+      <div class="wrap">
+        <div class="stick rv" aria-hidden="true">
+          <img class="on" src="assets/team-working-session.jpg" alt="" loading="lazy" style="object-position:62% 50%" />
+          <img src="assets/presenting-nyc.jpg" alt="" loading="lazy" style="object-position:56% 50%" />
+          <img src="assets/office-nyc.jpg" alt="" loading="lazy" style="object-position:60% 40%" />
+        </div>
+        <ol>
+          <li class="step" data-step="0">
+            <p class="k">01 — Operate</p>
+            <h3>Start with how the work gets done</h3>
+            <p>Before any software, I sit with the people doing the job. Where do deals stall? What gets typed twice? What does the owner check every morning?</p>
+            <div class="note"><b>The intention</b><span>Understand the business the way an operator would, not the way a vendor would.</span></div>
+          </li>
+          <li class="step" data-step="1">
+            <p class="k">02 — Build</p>
+            <h3>Design the system around the team</h3>
+            <p>Then I build the CRM, the sales tools and the automation to match that reality, and put AI where it removes real work instead of adding a new screen to learn.</p>
+            <div class="note"><b>The shift</b><span>The team stops bending to the tool. The tool fits the team.</span></div>
+          </li>
+          <li class="step" data-step="2">
+            <p class="k">03 — Run</p>
+            <h3>Make it work every day</h3>
+            <p>A system only counts once people use it. I stay through rollout, tighten what gets in the way, and leave you with numbers you can run the business on.</p>
+            <div class="note"><b>The momentum</b><span>Cleaner operations, a clearer pipeline, and time back for the work that grows the company.</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="sec" id="media" aria-labelledby="media-title" style="padding-top:clamp(40px,5vw,60px)">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 id="media-title">On air &amp; in the press</h2>
+          <p>Interviews from the floor of the New York Stock Exchange, on both companies.</p>
+        </div>
+        <div class="media">
+          <article class="mcard rv">
+            <button class="frame" type="button" data-video="5iaQmEP-f6w" data-start="148" aria-label="Play: Yes Smile AI Is Transforming Dentistry With Smarter Patient Experience">
+              <img src="assets/video-yessmile.jpg" alt="" width="1280" height="720" loading="lazy" />
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.500v13l11-6.500z"/></svg></span>
+            </button>
+            <div class="body">
+              <p class="k">Interview · YesSmile.AI</p>
+              <h3>Yes Smile AI Is Transforming Dentistry</h3>
+              <p>On the NYSE floor with New to The Street, on how AI changes the patient experience in a dental practice.</p>
+              <a class="chip" href="https://www.youtube.com/watch?v=5iaQmEP-f6w&amp;t=148s" target="_blank" rel="noopener">Watch on YouTube</a>
+            </div>
+          </article>
+          <article class="mcard rv" style="--d:.08s">
+            <button class="frame" type="button" data-video="eargZOC2HmI" aria-label="Play: AI-Enhanced Smile Design and Dental Wellness, GuaranTeeth founder on oral health innovation">
+              <img src="assets/video-guaranteeth.jpg" alt="" width="1280" height="720" loading="lazy" />
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.500v13l11-6.500z"/></svg></span>
+            </button>
+            <div class="body">
+              <p class="k">Interview · GuaranTeeth</p>
+              <h3>AI-Enhanced Smile Design &amp; Dental Wellness</h3>
+              <p>With host Janet Alvarez and Dr. Robin Pruitt, on GuaranTeeth and where oral health is heading.</p>
+              <a class="chip" href="https://newtothestreet.com/video/ai-enhanced-smile-design-dental-wellness-guaranteeth-founder-on-oral-health-innovation/" target="_blank" rel="noopener">View on New to The Street</a>
+            </div>
+          </article>
+          <article class="mcard rv" style="--d:.16s">
+            <div class="frame paper">
+              <div class="stack"><span class="lg-usa">USA TODAY</span><span class="lg-nasdaq">Nasdaq</span><span class="lg-clarion">The Clarion-Ledger</span></div>
+            </div>
+            <div class="body">
+              <p class="k">Press release</p>
+              <h3>Broadcast nationwide on Bloomberg Television</h3>
+              <p>New to The Street's broadcast announcement, featuring the YesSmile.AI segment.</p>
+              <a class="chip" href="https://www.nasdaq.com/press-release/new-street-broadcasts-nationwide-bloomberg-television-featuring-opportunities" target="_blank" rel="noopener">Read on Nasdaq</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECORD -->
+    <section class="record" aria-labelledby="record-title">
+      <div class="wrap">
+        <div class="panel rv">
+          <figure><img src="assets/stage-hyatt-regency.jpg" alt="Nicholas Biuso speaking on stage at the Hyatt Regency" width="1050" height="1400" loading="lazy" /></figure>
+          <div class="body">
+            <h2 id="record-title">On the Record</h2>
+            <div class="rows">
+              <a class="rrow" href="https://www.youtube.com/watch?v=5iaQmEP-f6w&amp;t=148s" target="_blank" rel="noopener">
+                <span class="d"><b>02</b><span>Aired nationwide</span></span>
+                <span><h3>Two segments on Bloomberg Television</h3><p>YesSmile.AI ~ GuaranTeeth ~ via New to The Street</p></span>
+                <span class="go"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+              <a class="rrow" href="#media">
+                <span class="d"><b>03</b><span>Interviews</span></span>
+                <span><h3>On the floor of the New York Stock Exchange</h3><p>Software ~ Oral care ~ AI in dentistry</p></span>
+                <span class="go"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+              <div class="rrow">
+                <span class="d"><b>300+</b><span>Dentists</span></span>
+                <span><h3>Spoke at the DarkCon dental conference</h3><p>Dallas ~ 2025</p></span>
+                <span></span>
+              </div>
+              <a class="rrow" href="#industries">
+                <span class="d"><b>08</b><span>Industries</span></span>
+                <span><h3>Software and systems across eight industries</h3><p>Dental ~ Real estate ~ Construction ~ Restaurants ~ Insurance ~ Medical supply ~ Payments ~ Lending</p></span>
+                <span class="go"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </a>
+            </div>
+            <a class="btn light" href="#contact">Invite Nicholas to speak <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-      <div class="grid items-center gap-14 lg:grid-cols-2">
-        <div class="reveal relative">
-          <div class="overflow-hidden rounded-3xl border border-white/10">
-            <img src="assets/office-nyc.jpg" alt="Nicholas Biuso working from a Manhattan office" class="aspect-[4/5] w-full object-cover" loading="lazy" />
-          </div>
-          <div class="absolute -bottom-6 -right-2 rounded-2xl border border-white/10 bg-ink-900 px-6 py-5 shadow-2xl sm:-right-6">
-            <p class="text-3xl font-bold text-white">28</p>
-            <p class="text-xs uppercase tracking-wider text-slate-500">Years old · 6 as a founder</p>
-          </div>
+    <!-- FAQ -->
+    <section class="sec" id="faq" aria-labelledby="faq-title" style="padding-bottom:0">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 id="faq-title">Frequently asked questions</h2>
         </div>
-        <div class="reveal">
-          <p class="text-sm font-semibold uppercase tracking-widest text-accent-400">About</p>
-          <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">An operator first. <span class="font-serif font-normal italic text-slate-300">Then a builder.</span></h2>
-          <div class="mt-6 space-y-5 text-lg leading-relaxed text-slate-400">
-            <p>I'm Nicholas Biuso — a 28-year-old entrepreneur who has spent the last six years building and scaling businesses, including <span class="text-white">GuaranTeeth</span> in oral care and <span class="text-white">YesSmile</span> in software.</p>
-            <p>I learned the hard way that great companies aren't built on hustle alone — they're built on systems. Now my team and I build those systems for other businesses, turning the lessons from running our own companies into software that changes how teams sell and operate.</p>
-            <p>We work with integrity, tell you the truth about what's broken, and build for the long term — because your business deserves tools that compound.</p>
-          </div>
-          <ul class="mt-8 grid gap-3 sm:grid-cols-2">
-            <li class="flex items-center gap-3 text-slate-300"><span class="grid h-6 w-6 place-items-center rounded-full bg-emerald-400/15 text-emerald-400">✓</span>Integrity over shortcuts</li>
-            <li class="flex items-center gap-3 text-slate-300"><span class="grid h-6 w-6 place-items-center rounded-full bg-emerald-400/15 text-emerald-400">✓</span>Systems over hustle</li>
-            <li class="flex items-center gap-3 text-slate-300"><span class="grid h-6 w-6 place-items-center rounded-full bg-emerald-400/15 text-emerald-400">✓</span>Outcomes over activity</li>
-            <li class="flex items-center gap-3 text-slate-300"><span class="grid h-6 w-6 place-items-center rounded-full bg-emerald-400/15 text-emerald-400">✓</span>Built to last decades</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT CTA -->
-    <section id="contact" class="px-4 pb-24 sm:px-6 lg:px-8">
-      <div class="reveal relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-accent-600 via-accent-500 to-ink-800 px-6 py-16 text-center sm:px-16">
-        <div class="grid-bg pointer-events-none absolute inset-0 opacity-60"></div>
-        <div class="relative">
-          <h2 class="text-3xl font-bold tracking-tight text-white sm:text-5xl">Let's find what's slowing you down.</h2>
-          <p class="mx-auto mt-5 max-w-2xl text-lg text-blue-50/90">Book a 30-minute operations call. You'll leave with a clear picture of where your process leaks time and revenue — whether we work together or not.</p>
-          <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href="mailto:nick@yessmile.ai?subject=Operations%20call" class="rounded-full bg-white px-7 py-3.5 font-semibold text-ink-950 transition hover:bg-blue-50">Book a Call</a>
-            <a href="mailto:nick@yessmile.ai" class="rounded-full border border-white/40 px-7 py-3.5 font-semibold text-white transition hover:bg-white/10">nick@yessmile.ai</a>
-          </div>
+        <div class="faq rv">
+          <details>
+            <summary>What does Nicholas build?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
+            <p>Three companies, YesSmile.AI in software, GuaranTeeth in oral care and the Altora studio, plus custom CRMs, sales tools and automation for teams that have outgrown off-the-shelf software.</p>
+          </details>
+          <details>
+            <summary>Which industries does he work with?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
+            <p>Dental, real estate, construction, restaurants, insurance, medical supply, payments and lending. The common thread is a sales or service team whose process is carrying more than its tools can hold.</p>
+          </details>
+          <details>
+            <summary>What is YesSmile.AI?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
+            <p>An AI platform for dental practices. It builds treatment presentations, answers patient questions, manages the patient pipeline and follows up on unscheduled treatment. See <a href="https://www.yessmile.ai/" target="_blank" rel="noopener">yessmile.ai</a>.</p>
+          </details>
+          <details>
+            <summary>Does Nicholas speak at events?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
+            <p>Yes. In 2025 he spoke to more than 300 dentists at the DarkCon dental conference in Dallas, and he has been interviewed three times on the floor of the NYSE. Reach out with your event details.</p>
+          </details>
+          <details>
+            <summary>How do we start working together?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
+            <p>Send an email with what your team does and where the work is getting stuck. The first conversation is about the business, not the software.</p>
+          </details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-white/5">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-      <p>© <span id="yr"></span> Nicholas Biuso. All rights reserved.</p>
-      <div class="flex gap-6">
-        <a href="mailto:nick@yessmile.ai" class="hover:text-white">nick@yessmile.ai</a>
-        <a href="#solutions" class="hover:text-white">Solutions</a>
-        <a href="#contact" class="hover:text-white">Contact</a>
+  <!-- CLOSING + FOOTER -->
+  <footer class="closing" id="contact">
+    <div class="wrap">
+      <div class="top rv">
+        <div class="mark" aria-hidden="true">N<span>/</span>B</div>
+        <h2>Ready to make it work?</h2>
+        <p>Whether you're building, scaling, or fixing what's slowing the team down, let's talk.</p>
+        <a class="btn" href="mailto:nick@altora.studio">Start a Conversation <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+      </div>
+      <div class="foot rv">
+        <div class="grid">
+          <figure><img src="assets/nick-headshot.jpg" alt="" width="933" height="1400" loading="lazy" /><figcaption>Building businesses and the systems behind them.</figcaption></figure>
+          <nav aria-label="Footer: site">
+            <h3>Site</h3>
+            <ul>
+              <li><a href="#top">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#nyse">NYSE</a></li>
+              <li><a href="#work">Work</a></li>
+              <li><a href="#industries">Industries</a></li>
+              <li><a href="#media">Media</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Footer: companies and contact">
+            <h3>Companies</h3>
+            <ul>
+              <li><a href="https://www.yessmile.ai/" target="_blank" rel="noopener">YesSmile.AI</a></li>
+              <li><a href="https://www.guaranteeth.net/" target="_blank" rel="noopener">GuaranTeeth</a></li>
+              <li><a href="https://www.altora.studio/" target="_blank" rel="noopener">Altora</a></li>
+            </ul>
+            <h3 style="margin-top:28px">Connect</h3>
+            <ul>
+              <li><a href="mailto:nick@altora.studio">Email me</a></li>
+              <li><a href="https://www.linkedin.com/in/nicholas-biuso-0b20701b3/" target="_blank" rel="noopener">LinkedIn</a></li>
+            </ul>
+          </nav>
+          <div class="say">
+            <a class="mail" href="mailto:nick@altora.studio"><span>nick@altora.studio</span><i><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+            <p>Tell me what your team does and where the work is getting stuck. I read every note.</p>
+          </div>
+        </div>
+        <div class="base">
+          <p>© <span id="yr">2026</span> Nicholas Biuso. All rights reserved</p>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </div>
     </div>
   </footer>
 
   <script>
-    document.getElementById('yr').textContent = new Date().getFullYear();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    (function () {
+      var nav = document.getElementById('nav');
+      var hero = document.querySelector('.hero');
+      function onScroll() { nav.classList.toggle('solid', window.scrollY > hero.offsetHeight - 80); }
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      // Reveal on scroll
+      var rv = document.querySelectorAll('.rv');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        rv.forEach(function (el) { io.observe(el); });
+
+        // Process: swap the sticky image as each step reaches the middle
+        var imgs = document.querySelectorAll('.stick img');
+        var so = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var n = +e.target.dataset.step;
+            imgs.forEach(function (im, i) { im.classList.toggle('on', i === n); });
+          });
+        }, { rootMargin: '-45% 0px -45% 0px' });
+        document.querySelectorAll('.step').forEach(function (s) { so.observe(s); });
+      } else { rv.forEach(function (el) { el.classList.add('in'); }); }
+
+      // Statement: words darken as the block scrolls through the viewport
+      var fill = document.querySelector('[data-fill]');
+      if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        fill.innerHTML = fill.textContent.trim().split(/\s+/).map(function (w) { return '<span style="color:inherit">' + w.replace(/&/g, '&amp;') + '</span>'; }).join(' ');
+        var words = fill.querySelectorAll('span');
+        var paint = function () {
+          var r = fill.getBoundingClientRect(), vh = window.innerHeight;
+          var p = Math.min(1, Math.max(0, (vh * .92 - r.top) / (vh * .5)));
+          var n = Math.round(p * words.length);
+          words.forEach(function (w, i) { w.style.color = i < n ? '' : 'inherit'; });
+        };
+        window.addEventListener('scroll', paint, { passive: true }); paint();
+      }
+
+      // Click-to-play video (nothing loads from YouTube until asked)
+      document.querySelectorAll('[data-video]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0' + (b.dataset.start ? '&start=' + b.dataset.start : '');
+          f.title = b.getAttribute('aria-label').replace(/^Play: /, '');
+          f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          f.referrerPolicy = 'strict-origin-when-cross-origin';
+          f.allowFullscreen = true;
+          var d = document.createElement('div'); d.className = 'frame'; d.appendChild(f);
+          b.replaceWith(d);
+        });
+      });
+    })();
+  </script>
+
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function gl() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+    if (!gl()) throw new Error('no webgl');
+
+    // Pause a render loop while its element is off screen
+    function visible(el, cb) {
+      new IntersectionObserver(function (es) { cb(es[0].isIntersecting); }).observe(el);
+    }
+
+    // ---- NYSE reel: play only while on screen ----
+    var reel = document.querySelector('.reel video');
+    if (reel && !reduce) visible(reel, function (on) { if (on) { reel.preload = 'auto'; reel.play().catch(function () {}); } else reel.pause(); });
+
+    // ---- Hero: a slow-turning network of connections ----
+    (function () {
+      var canvas = document.getElementById('net'), hero = canvas.parentElement;
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+      var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, .1, 100);
+      camera.position.set(0, 0, 9);
+      var group = new THREE.Group(); scene.add(group);
+
+      var N = innerWidth < 700 ? 90 : 160, pts = [], i, j;
+      for (i = 0; i < N; i++) {
+        var u = Math.random(), v = Math.random(), th = 2 * Math.PI * u, ph = Math.acos(2 * v - 1), r = 3.2 + Math.random() * 1.6;
+        pts.push(new THREE.Vector3(r * Math.sin(ph) * Math.cos(th) * 1.35, r * Math.sin(ph) * Math.sin(th) * .85, r * Math.cos(ph)));
+      }
+      var pg = new THREE.BufferGeometry().setFromPoints(pts);
+      var dot = document.createElement('canvas'); dot.width = dot.height = 64;
+      var dc = dot.getContext('2d'), gr = dc.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      dc.fillStyle = gr; dc.fillRect(0, 0, 64, 64);
+      group.add(new THREE.Points(pg, new THREE.PointsMaterial({ size: .13, map: new THREE.CanvasTexture(dot), transparent: true, depthWrite: false, opacity: .85 })));
+
+      var seg = [];
+      for (i = 0; i < N; i++) {
+        var near = [];
+        for (j = 0; j < N; j++) if (i !== j) near.push([pts[i].distanceToSquared(pts[j]), j]);
+        near.sort(function (a, b) { return a[0] - b[0]; });
+        for (j = 0; j < 2; j++) if (near[j][1] > i || Math.random() < .5) seg.push(pts[i], pts[near[j][1]]);
+      }
+      group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .16, depthWrite: false })));
+
+      var mx = 0, my = 0, run = true;
+      hero.addEventListener('pointermove', function (e) { var b = hero.getBoundingClientRect(); mx = (e.clientX - b.left) / b.width - .5; my = (e.clientY - b.top) / b.height - .5; });
+      function size() {
+        var w = hero.clientWidth, h = hero.clientHeight;
+        renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+        group.position.x = w > 820 ? 2.6 : 0; group.position.y = w > 820 ? 0 : -1.4;
+      }
+      addEventListener('resize', size); size();
+      function frame(t) {
+        group.rotation.y = t * .00004 + mx * .5; group.rotation.x = my * .3 + Math.sin(t * .00007) * .08;
+        renderer.render(scene, camera);
+        if (run && !reduce) requestAnimationFrame(frame);
+      }
+      visible(hero, function (on) { var was = run; run = on; if (on && !was && !reduce) requestAnimationFrame(frame); });
+      requestAnimationFrame(function (t) { frame(t); canvas.classList.add('on'); });
+    })();
+
+    // ---- In the room: photos on a turning ring ----
+    (function () {
+      var section = document.getElementById('room'), stage = document.getElementById('room-stage');
+      var figs = Array.prototype.slice.call(section.querySelectorAll('.grid figure'));
+      var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      stage.appendChild(renderer.domElement);
+      section.classList.add('is3d');
+
+      var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+      var ring = new THREE.Group(); scene.add(ring);
+      var n = figs.length, step = Math.PI * 2 / n, R = 4.1, W = 1.95, H = 2.5;
+      var loader = new THREE.TextureLoader();
+
+      var vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }';
+      var fs = [
+        'uniform sampler2D map; uniform vec2 scale; uniform vec2 offset; uniform float sat; uniform float fade; uniform float ready; uniform vec2 size; varying vec2 vUv;',
+        'float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q,0.0)) + min(max(q.x,q.y),0.0) - r; }',
+        'void main(){',
+        '  vec2 p = (vUv - .5) * size; float d = box(p, size * .5, .09); if (d > 0.0) discard;',
+        '  vec3 c = mix(vec3(.88,.86,.82), texture2D(map, vUv * scale + offset).rgb, ready);',
+        '  float g = dot(c, vec3(.299,.587,.114)); c = mix(vec3(g), c, sat);',
+        '  gl_FragColor = vec4(c * fade, 1.0);',
+        '  #include <colorspace_fragment>',
+        '}'].join('\n');
+
+      var cards = figs.map(function (f, i) {
+        var u = { map: { value: null }, scale: { value: new THREE.Vector2(1, 1) }, offset: { value: new THREE.Vector2(0, 0) }, sat: { value: 0 }, fade: { value: 1 }, ready: { value: 0 }, size: { value: new THREE.Vector2(W, H) } };
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.ShaderMaterial({ uniforms: u, vertexShader: vs, fragmentShader: fs, side: THREE.DoubleSide }));
+        var a = i * step; m.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); m.rotation.y = a; ring.add(m);
+        var img = f.querySelector('img');
+        loader.load(img.getAttribute('src'), function (tx) {
+          tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+          var ia = tx.image.width / tx.image.height, ca = W / H;
+          if (ia > ca) { u.scale.value.set(ca / ia, 1); u.offset.value.set((1 - ca / ia) / 2, 0); }
+          else { u.scale.value.set(1, ia / ca); u.offset.value.set(0, (1 - ia / ca) * (+(figs[i].dataset.y || .5))); }
+          u.map.value = tx; u.ready.value = 1; kick();
+        });
+        return u;
+      });
+
+      var rot = 0, target = 0, dragging = false, lastX = 0, vel = 0, idle = 0, run = false, current = -1;
+      var capK = document.getElementById('room-k'), capT = document.getElementById('room-t');
+      function idx() { return ((Math.round(-target / step) % n) + n) % n; }
+      function caption() {
+        var i = idx(); if (i === current) return; current = i;
+        capK.textContent = (i + 1 < 10 ? '0' : '') + (i + 1) + ' / ' + (n < 10 ? '0' : '') + n + ' · ' + figs[i].dataset.k;
+        capT.textContent = figs[i].dataset.t;
+      }
+      function go(d) { target = Math.round(target / step) * step - d * step; idle = 0; kick(); }
+      document.getElementById('room-prev').addEventListener('click', function () { go(-1); });
+      document.getElementById('room-next').addEventListener('click', function () { go(1); });
+      stage.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } });
+      stage.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; vel = 0; stage.setPointerCapture(e.pointerId); kick(); });
+      stage.addEventListener('pointermove', function (e) { if (!dragging) return; var dx = (e.clientX - lastX) / stage.clientWidth * 3.2; lastX = e.clientX; target += dx; vel = dx; idle = 0; });
+      function up() { if (!dragging) return; dragging = false; target = Math.round((target + vel * 6) / step) * step; }
+      stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+
+      function size() {
+        var w = stage.clientWidth, h = stage.clientHeight;
+        renderer.setSize(w, h, false); camera.aspect = w / h;
+        camera.position.set(0, .35, R + (w < 600 ? 6.4 : 5.6)); camera.lookAt(0, 0, R * .55);
+        camera.updateProjectionMatrix(); kick();
+      }
+      addEventListener('resize', size);
+
+      var last = 0;
+      function frame(t) {
+        var dt = Math.min(64, t - (last || t)); last = t;
+        if (!dragging && !reduce) { idle += dt; if (idle > 4200) { go(1); } }
+        rot += (target - rot) * (dragging ? .35 : .075);
+        ring.rotation.y = rot;
+        cards.forEach(function (u, i) {
+          var a = Math.atan2(Math.sin(i * step + rot), Math.cos(i * step + rot)), f = Math.max(0, 1 - Math.abs(a) / (step * .9));
+          u.sat.value = f; u.fade.value = .72 + .28 * Math.max(0, Math.cos(a));
+        });
+        caption();
+        renderer.render(scene, camera);
+        if (run) requestAnimationFrame(frame); else last = 0;
+      }
+      function kick() { if (!run && onscreen) { run = true; requestAnimationFrame(frame); } }
+      var onscreen = false;
+      visible(stage, function (on) { onscreen = on; if (on) kick(); else run = false; });
+      size(); caption();
+    })();
   </script>
 </body>
 </html>
