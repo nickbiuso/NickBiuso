@@ -318,6 +318,28 @@
     .room .grid figcaption { padding: 12px 14px 14px; font-size: 14px; }
     .room .grid figcaption small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
 
+    /* Smiles: Google reviews */
+    .smiles { background: var(--panel); }
+    .smiles .top { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-bottom: clamp(32px, 4vw, 48px); }
+    .smiles h2 { margin-top: 16px; font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
+    .smiles .top p.lead { margin-top: 16px; color: #4d5157; max-width: 520px; font-size: 16.5px; }
+    .rating { display: flex; align-items: center; gap: 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px 26px; }
+    .rating .big { font: 300 72px/1 var(--serif); letter-spacing: -.04em; }
+    .rating .stars { color: #e3a008; }
+    .rating p { margin-top: 6px; font-size: 15px; color: var(--muted); }
+    .rating p b { color: var(--ink); font-weight: 500; }
+    .rating a { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .stars { display: inline-flex; gap: 2px; color: #e3a008; }
+    .stars svg { width: 18px; height: 18px; fill: currentColor; }
+    .themes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .themes li { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; }
+    .themes b { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 500; }
+    .quotes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .quote { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+    .quote blockquote { margin: 14px 0 0; font: 400 19px/1.35 var(--serif); letter-spacing: -.01em; }
+    .quote figcaption { margin-top: auto; padding-top: 16px; font-size: 13.5px; color: var(--muted); }
+    .smiles .fine { margin-top: 22px; font-size: 13px; color: var(--muted); text-align: center; }
+
     /* Reveal */
     .rv { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
     .rv.in { opacity: 1; transform: none; }
@@ -329,6 +351,7 @@
 
     @media (max-width: 1000px) {
       .room .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .brands .bcard:last-child { grid-column: 1 / -1; }
       .ind, .media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -345,7 +368,7 @@
       .hero-photo { height: 440px; min-height: 0; margin-top: 8px; }
       .hero-photo img { height: 100%; }
       .feature { margin-top: 36px; }
-      .work, .about .wrap, .process .wrap, .record .panel, .nyse-story .wrap { grid-template-columns: 1fr; }
+      .work, .about .wrap, .process .wrap, .record .panel, .nyse-story .wrap, .smiles .top { grid-template-columns: 1fr; }
       .reel { max-width: 420px; width: 100%; margin: 0 auto; }
       .stamp { right: 12px; }
       .stick { position: relative; top: 0; aspect-ratio: 4 / 3; }
@@ -354,7 +377,8 @@
       .record figure::after { background: linear-gradient(180deg, transparent 55%, var(--accent-deep)); }
     }
     @media (max-width: 600px) {
-      .ind, .media, .brands { grid-template-columns: 1fr; }
+      .ind, .media, .brands, .quotes { grid-template-columns: 1fr; }
+      .rating { gap: 16px; padding: 20px; } .rating .big { font-size: 56px; }
       .feature { grid-template-columns: 128px 1fr; }
       .feature .body { padding: 16px 18px; gap: 10px; }
       .feature .t { font-size: 15.5px; }
@@ -383,6 +407,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#nyse">NYSE</a></li>
           <li><a href="#brands">Brands</a></li>
+          <li><a href="speaking.html">Speaking</a></li>
           <li><a href="#industries">Industries</a></li>
           <li><a href="#media">Media</a></li>
         </ul>
@@ -592,6 +617,35 @@
       </div>
     </section>
 
+    <!-- SMILES: GuaranTeeth whitening studio reviews -->
+    <section class="smiles sec" id="smiles" aria-labelledby="smiles-title">
+      <div class="wrap">
+        <div class="top">
+          <div class="rv">
+            <p class="eyebrow">GuaranTeeth whitening studio · Rochester, NY</p>
+            <h2 id="smiles-title">Smiles, one appointment at a time</h2>
+            <p class="lead">Before the software and the stage, I ran a teeth whitening studio in Rochester and worked with clients one-on-one. What people remember most is not the shade of white. It is how they were treated.</p>
+            <ul class="themes" aria-label="What reviewers mention most, as tallied by Google"><li><b>42</b>Welcoming atmosphere</li><li><b>20</b>Personable staff</li><li><b>11</b>Relaxing experience</li><li><b>10</b>Thorough explanations</li><li><b>9</b>Immediate results</li></ul>
+          </div>
+          <div class="rating rv" style="--d:.08s">
+            <span class="big">5.0</span>
+            <div>
+              <span class="stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+              <p><b>182 Google reviews</b><br />GuaranTeeth teeth whitening</p>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=GuaranTeeth+301+Exchange+Blvd+Rochester+NY" target="_blank" rel="noopener">Read them on Google</a>
+            </div>
+          </div>
+        </div>
+        <div class="quotes">
+          <figure class="quote rv" style="--d:0.00s"><span class="stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote>“I had tried just about every at home method and felt like my teeth wouldn&rsquo;t whiten, 60 minutes later I have the smile I&rsquo;ve been wanting for years!”</blockquote><figcaption>Lisa D. · Google review</figcaption></figure>
+          <figure class="quote rv" style="--d:0.06s"><span class="stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote>“He really cares about your experience, comfort, and happiness. Super professional service and would highly recommend for anyone looking to brighten your smile.”</blockquote><figcaption>Whitney C. · Google review</figcaption></figure>
+          <figure class="quote rv" style="--d:0.12s"><span class="stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote>“I was initially concerned about sensitivity, but after an hour, I&rsquo;m excited to say I feel none at all. Definitely worth it!”</blockquote><figcaption>Lisa L. · Google review</figcaption></figure>
+          <figure class="quote rv" style="--d:0.18s"><span class="stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><blockquote>“Nick walks you through each and every step, answering any questions you may have. I felt immediately comfortable and confident.”</blockquote><figcaption>Leslie S. · Google review</figcaption></figure>
+        </div>
+        <p class="fine">Quotes from public Google reviews of GuaranTeeth, shortened in places. Theme counts are Google's own tally of what reviewers mention.</p>
+      </div>
+    </section>
+
     <!-- INDUSTRIES -->
     <section class="sec" id="industries" aria-labelledby="industries-title" style="padding-top:0">
       <div class="wrap">
@@ -779,7 +833,7 @@
                 <span class="go"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
               </a>
             </div>
-            <a class="btn light" href="#contact">Invite Nicholas to speak <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+            <a class="btn light" href="speaking.html#inquire">Invite Nicholas to speak <span class="dot"><svg class="i" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
           </div>
         </div>
       </div>
@@ -806,7 +860,7 @@
           </details>
           <details>
             <summary>Does Nicholas speak at events?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
-            <p>Yes. In 2025 he spoke to more than 300 dentists at the DarkCon dental conference in Dallas, and he has been interviewed three times on the floor of the NYSE. Reach out with your event details.</p>
+            <p>Yes. In 2025 he spoke to more than 300 dentists at the DarkCon dental conference in Dallas, and he has been interviewed three times on the floor of the NYSE. See his <a href="speaking.html">talks and booking details</a>.</p>
           </details>
           <details>
             <summary>How do we start working together?<svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></summary>
@@ -835,6 +889,7 @@
               <li><a href="#top">Home</a></li>
               <li><a href="#about">About</a></li>
               <li><a href="#nyse">NYSE</a></li>
+              <li><a href="speaking.html">Speaking</a></li>
               <li><a href="#work">Work</a></li>
               <li><a href="#industries">Industries</a></li>
               <li><a href="#media">Media</a></li>
